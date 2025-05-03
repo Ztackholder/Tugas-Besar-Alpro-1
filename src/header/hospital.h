@@ -1,9 +1,7 @@
 #ifndef HOSPITAL_H
 #define HOSPITAL_H
 
-#include <Boolean.h>
-#include <stdlib.h>
-#include <stdio.h>
+#include <stdbool.h>
 
 #define MAX_USERNAME 50
 #define MAX_PASSWORD 50
@@ -21,6 +19,15 @@ typedef struct {
     int count;
 } UserSet;
 
+typedef struct {
+    bool isLoggedIn;
+    User currentUser;
+} Session;
+
+int isUsernameTaken(UserSet *userSet, char *username);
+
+void registerUser(UserSet *userSet, char *username, char *password, const char *role);
+
+void F10_tambahDokter(UserSet *userSet, Session session);
+
 #endif
-
-
