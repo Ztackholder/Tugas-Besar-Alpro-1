@@ -3,12 +3,15 @@
 
 void RegisterPasien (UserSet *userSet, Session *session){
     session->isLoggedIn = false;
+    
     if (userSet->count >= CAPACITY){
         printf("Jumlah maksimal user telah tercapai.\n");
         return;
     }
+    
     char username[MAX_USERNAME];
     char password[MAX_PASSWORD];
+    
     printf(">>> REGISTER\n");
     printf("Username: ");
     scanf("%s", username);
