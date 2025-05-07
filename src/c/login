@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <string.h>
-#include "hospital.h"
+#inlude "hospital.h"
 
 void login (UserSet *userSet, Session *session){
     session->isLoggedIn = false;
