@@ -103,7 +103,7 @@ void F03_logout(Session *session){
     }
 }
 
-void runlengthEncode(char input[], char output[]){ //input adalah username asli dari user yang akan di-encode.
+void runLengthEncode(char input[], char output[]){ //input adalah username asli dari user yang akan di-encode.
     int i = 0;
     int j = 0;
     int len = strlen(input);
@@ -144,7 +144,7 @@ void F04_lupaPassword(UserSet *userSet){
     if (idx== -1){
         printf("Username tidak terdafatar!\n");
     } else {
-        runlengthEncode(username, hasilEncode);
+        runLengthEncode(username, hasilEncode);
         if (strcmp(kodeUnik, hasilEncode)== 0){
             //salam untuk role manager
             if (strcmp(userSet->data[idx].role, "Manager")==0){
@@ -173,7 +173,7 @@ void F04_lupaPassword(UserSet *userSet){
 
 
 void F10_tambahDokter(UserSet *userSet, Session session) {
-    if (!session.isLoggedIn || strcmp(session.currentUser.role, "manager") != 0) {
+    if (!session.isLoggedIn || strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki izin untuk menjalankan perintah ini.\n");
         return;
     }
@@ -196,29 +196,28 @@ void F10_tambahDokter(UserSet *userSet, Session session) {
     printf("Password: ");
     scanf("%s", password);
 
-    registerUser(userSet, username, password, "dokter");
+    registerUser(userSet, username, password, "Dokter");
 
     printf("Dokter %s berhasil ditambahkan!\n", username);
 }
 
 void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
     char username[MAX_USERNAME];
-    char inputRuangan[10];
     int nomorRuangan;
+    int idxDokter = -1;
 
     printf("Username: ");
     scanf("%s", username);
     printf("Ruangan: ");
-    scanf("%s", inputRuangan);
+    scanf("%d", &nomorRuangan);
 
-    int idx = 0;
-    int idxDokter = -1;
-    while (idx < userSet->count && idxDokter == -1) {
-        if (strcmp(userSet->data[idx].username, username) == 0 &&
-            strcmp(userSet->data[idx].role, "Dokter") == 0) {
-            idxDokter = idx;
+    int i = 0;
+    while (i < userSet->count && idxDokter == -1) {
+        if (strcmp(userSet->data[i].username, username) == 0 &&
+            strcmp(userSet->data[i].role, "Dokter") == 0) {
+            idxDokter = i;
         }
-        idx++;
+        i++;
     }
 
     if (idxDokter == -1) {
@@ -226,12 +225,7 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
         return;
     }
 
-    if (inputRuangan[0] != 'A' || strlen(inputRuangan) < 2) {
-        printf("Format ruangan tidak valid!\n");
-        return;
-    }
-
-    nomorRuangan = atoi(&inputRuangan[1]) - 1;
+    nomorRuangan--;
 
     if (nomorRuangan < 0 || nomorRuangan >= ruanganList->jumlahRuangan) {
         printf("Nomor ruangan di luar jangkauan!\n");
@@ -239,7 +233,7 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
     }
 
     int ruanganDokter = -1;
-    int i = 0;
+    i = 0;
     while (i < ruanganList->jumlahRuangan && ruanganDokter == -1) {
         if (strcmp(ruanganList->data[i].namaDokter, username) == 0) {
             ruanganDokter = i;
@@ -251,14 +245,20 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
 
     if (ruanganKosong && ruanganDokter == -1) {
         strcpy(ruanganList->data[nomorRuangan].namaDokter, username);
-        printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, inputRuangan);
+        printf("Dokter %s berhasil diassign ke ruangan %d!\n", username, nomorRuangan + 1);
     } else if (!ruanganKosong && ruanganDokter == -1) {
-        printf("Dokter %s sudah menempati ruangan %s!\n", ruanganList->data[nomorRuangan].namaDokter, inputRuangan);
+        printf("Dokter %s sudah menempati ruangan %d!\n", ruanganList->data[nomorRuangan].namaDokter, nomorRuangan + 1);
         printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
     } else if (ruanganKosong && ruanganDokter != -1) {
-        printf("Dokter %s sudah diassign ke ruangan A%d!\n", username, ruanganDokter + 1);
+        printf("Dokter %s sudah diassign ke ruangan %d!\n", username, ruanganDokter + 1);
     } else {
-        printf("Dokter %s sudah menempati ruangan A%d!\n", username, ruanganDokter + 1);
-        printf("Ruangan %s juga sudah ditempati dokter %s!\n", inputRuangan, ruanganList->data[nomorRuangan].namaDokter);
+        printf("Dokter %s sudah menempati ruangan %d!\n", username, ruanganDokter + 1);
+        printf("Ruangan %d juga sudah ditempati dokter %s!\n", nomorRuangan + 1, ruanganList->data[nomorRuangan].namaDokter);
     }
 }
+
+void F18_exitProgram(bool *run) {
+    *run = false;
+    printf("Anda Telah keluar dari program.");
+}
+
