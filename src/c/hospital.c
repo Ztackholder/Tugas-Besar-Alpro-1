@@ -20,6 +20,73 @@ void registerUser(UserSet *userSet, char *username, char *password, const char *
     userSet->count++;
 }
 
+void F01_login(UserSet *userSet, Session *session){
+    int i = 0;
+    bool found = false;
+    
+    char username[MAX_USERNAME];
+    char password[MAX_PASSWORD];
+
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Password: ");
+    scanf("%s", password);
+    
+    while (i < userSet->count && !found){
+        if (strcmp(username, userSet->data[i].username)==0 || strcmp(password, userSet->data[i].password)==0){
+            if (strcmp(username, userSet->data[i].username)==0 && strcmp(password, userSet->data[i].password)==0){
+                found = true;
+                session->isLoggedIn = true;
+                session->currentUser = userSet->data[i];
+                //Kasus 1: Login sebagai Manager
+                if (strcmp(userSet->data[i].role, "Manager")==0){
+                    printf("Selamat pagi Manager %s!\n", username);
+                }
+                //Kasus 2: Login sebagai Dokter
+                else if (strcmp(userSet->data[i].role, "Dokter")==0){
+                    printf("Selamat pagi Dokter %s\n", username);
+                }
+                //Kasus 3: Login sebagai Pasien
+                else{
+                    printf("Selamat pagi %s! Ada keluhan apa?\n", username);
+                }
+                return;
+            }
+            //Kasus 5: Kasus password salah
+            else{
+                printf("Username atau password salah untuk pengguna bernama %s!\n", username);
+                return;
+            }
+        }
+        i++;
+    }
+    //Kasus 4: Tidak ada username yang terdaftar
+    printf("Tidak ada Manager, Dokter, ataupun Pasien yang bernama %s!\n", username);
+}
+
+void F02_registerPasien(UserSet *userSet){
+    
+    if (userSet->count >= CAPACITY){
+        printf("Jumlah maksimal user telah tercapai.\n");
+        return;
+    }
+    
+    char username[MAX_USERNAME];
+    char password[MAX_PASSWORD];
+    
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Password: ");
+    scanf("%s", password);
+    if (isUsernameTaken(userSet, username)){
+        printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
+        return;
+    }
+
+    registerUser(userSet, username, password, "Pasien");
+    printf("Pasien %s berhasil ditambahkan!\n", username);
+}
+
 void F10_tambahDokter(UserSet *userSet, Session session) {
     if (!session.isLoggedIn || strcmp(session.currentUser.role, "manager") != 0) {
         printf("Anda tidak memiliki izin untuk menjalankan perintah ini.\n");
@@ -47,4 +114,66 @@ void F10_tambahDokter(UserSet *userSet, Session session) {
     registerUser(userSet, username, password, "dokter");
 
     printf("Dokter %s berhasil ditambahkan!\n", username);
+}
+
+void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
+    char username[MAX_USERNAME];
+    char inputRuangan[10];
+    int nomorRuangan;
+
+    printf("Username: ");
+    scanf("%s", username);
+    printf("Ruangan: ");
+    scanf("%s", inputRuangan);
+
+    int idx = 0;
+    int idxDokter = -1;
+    while (idx < userSet->count && idxDokter == -1) {
+        if (strcmp(userSet->data[idx].username, username) == 0 &&
+            strcmp(userSet->data[idx].role, "Dokter") == 0) {
+            idxDokter = idx;
+        }
+        idx++;
+    }
+
+    if (idxDokter == -1) {
+        printf("Dokter dengan username %s tidak ditemukan!\n", username);
+        return;
+    }
+
+    if (inputRuangan[0] != 'A' || strlen(inputRuangan) < 2) {
+        printf("Format ruangan tidak valid!\n");
+        return;
+    }
+
+    nomorRuangan = atoi(&inputRuangan[1]) - 1;
+
+    if (nomorRuangan < 0 || nomorRuangan >= ruanganList->jumlahRuangan) {
+        printf("Nomor ruangan di luar jangkauan!\n");
+        return;
+    }
+
+    int ruanganDokter = -1;
+    int i = 0;
+    while (i < ruanganList->jumlahRuangan && ruanganDokter == -1) {
+        if (strcmp(ruanganList->data[i].namaDokter, username) == 0) {
+            ruanganDokter = i;
+        }
+        i++;
+    }
+
+    bool ruanganKosong = strcmp(ruanganList->data[nomorRuangan].namaDokter, "") == 0;
+
+    if (ruanganKosong && ruanganDokter == -1) {
+        strcpy(ruanganList->data[nomorRuangan].namaDokter, username);
+        printf("Dokter %s berhasil diassign ke ruangan %s!\n", username, inputRuangan);
+    } else if (!ruanganKosong && ruanganDokter == -1) {
+        printf("Dokter %s sudah menempati ruangan %s!\n", ruanganList->data[nomorRuangan].namaDokter, inputRuangan);
+        printf("Silakan cari ruangan lain untuk dokter %s.\n", username);
+    } else if (ruanganKosong && ruanganDokter != -1) {
+        printf("Dokter %s sudah diassign ke ruangan A%d!\n", username, ruanganDokter + 1);
+    } else {
+        printf("Dokter %s sudah menempati ruangan A%d!\n", username, ruanganDokter + 1);
+        printf("Ruangan %s juga sudah ditempati dokter %s!\n", inputRuangan, ruanganList->data[nomorRuangan].namaDokter);
+    }
 }
