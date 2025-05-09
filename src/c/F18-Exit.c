@@ -1,16 +1,18 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <stdbool.h>
+#include "F18-Exit.h"
 
 void F18_Exit() {
     char response;
-    int inputValid = 0;
+    int inputValid = false;
 
     while (!inputValid) {
         printf("Apakah Anda mau melakukan penyimpanan file yang sudah diubah? (y/n) ");
         scanf(" %c", &response);
 
         if (response == 'y' || response == 'n') {
-            inputValid = 1;
+            inputValid = true;
             if (response == 'y') {
                 printf("Tidak perlu diubah.\nKeluar dari program.\n");
             } else {
@@ -23,6 +25,7 @@ void F18_Exit() {
     }
 }
 
+// kode main
 int main() {
     F18_Exit();
     return 0;
