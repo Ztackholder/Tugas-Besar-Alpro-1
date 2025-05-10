@@ -1,5 +1,5 @@
-#ifndef F01_LOGIN_H
-#define F01_LOGIN_H
+#ifndef LOGIN_H
+#define LOGIN_H
 
 #include "typedef.h"
 
