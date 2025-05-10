@@ -16,13 +16,26 @@
 # This is variable that specifies the compiler to use.
 CC = gcc
 # This is variable that specifies the compiler flags to use.
-CFLAGS = -g -Wall
+CFLAGS = -Wall -Wextra -std=c99
+
 # This is variable that specifies the source files to compile.
-SRCS = $(wildcard *.c)
+SRCS = main.c \
+       F01_login.c \
+       F02_registerPasien.c \
+       F03_logout.c \
+       F04_lupaPassword.c \
+       F05_help.c \
+       F06_S01_denahRumahSakit.c \
+       F10_tambahDokter.c \
+       F18_exit.c \
+       utils.c
+
 # This is variable that specifies the object files to create.
 OBJS = $(SRCS:.c=.o)
+
 # This is variable that specifies the name of the executable file.
-TARGET = main
+TARGET = rs-nimons
+
 # This is variable that specifies target compile directory.
 TARGET_DIR = build
 
@@ -33,42 +46,20 @@ TARGET_DIR = build
 
 
 # This is default target that is used to compile the project.
-main: main.c
-	@echo "Compiling the project..."
-	@echo "Compiling source files..."
-	@$(MAKE) compile
-	@echo "Linking object files..."
-	@$(MAKE) link
+main: $(TARGET_DIR)/$(TARGET)
 	@echo "Build complete."
 
-# This target is used to compile all the source files in the src directory.
-# The -g option is used to generate debug information.
-# The -Wall option is used to enable all compiler warnings.
-# The -c option is used to compile the source files without linking them.
-# *.c: compile all C source files in the current directory
-compile:
-	mkdir -p build
-	$(CC) $(CFLAGS) -c $(SRCS) -o $(TARGET_DIR)/$(OBJS)
+# This rule compiles each .c file to .o and places it in build/
+$(TARGET_DIR)/%.o: %.c
+	@mkdir -p $(TARGET_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
 
-
-# This target is used to link the object files and create the executable.
-# The -o option specifies the output file name.
-link:
-	$(CC) $(CFLAGS) -o $(TARGET) $(TARGET_DIR)/$(OBJS)
+# Rule to build the executable from object files
+$(TARGET_DIR)/$(TARGET): $(SRCS)
+	@mkdir -p $(TARGET_DIR)
+	$(CC) $(CFLAGS) $^ -o $@
 
 # This target is used to compile all the source files in the src directory and link them together.
 clean:
 	rm -rf build
-	rm -f $(TARGET)
-	rm -f *.o
-	rm -f *.out
-	rm -f *.exe
-	rm -f *.a
-	rm -f *.so
-	rm -f *.dll
-	rm -f *.dSYM
-	rm -f *.pdb
-	rm -f *.ilk
-	rm -f *.idb
-	rm -f *.lib
-	rm -f *.exp
+	rm -f *.o *.out *.exe *.a *.so *.dll *.dSYM *.pdb *.ilk *.idb *.lib *.exp

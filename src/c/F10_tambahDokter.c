@@ -1,20 +1,5 @@
 #include "F10_tambahDokter.h"
-
-bool isUsernameTaken(UserSet *userSet, char *username) {
-    for (int i = 0; i < userSet->count; i++) {
-        if (strcasecmp(userSet->data[i].username, username) == 0) {
-            return true;
-        }
-    }
-    return false;
-}
-
-void registerUser(UserSet *userSet, char *username, char *password, char *role) {
-    strcpy(userSet->data[userSet->count].username, username);
-    strcpy(userSet->data[userSet->count].password, password);
-    strcpy(userSet->data[userSet->count].role, role);
-    userSet->count++;
-}
+#include "utils.h"
 
 void F10_tambahDokter(UserSet *userSet, Session session) {
     if (!session.isLoggedIn || strcmp(session.currentUser.role, "Manager") != 0) {
@@ -31,14 +16,13 @@ void F10_tambahDokter(UserSet *userSet, Session session) {
 
     printf("Username: ");
     scanf("%s", username);
+    printf("Password: ");
+    scanf("%s", password);
 
     if (isUsernameTaken(userSet, username)) {
         printf("Username telah digunakan. Silakan coba lagi.\n");
         return;
     }
-
-    printf("Password: ");
-    scanf("%s", password);
 
     registerUser(userSet, username, password, "Dokter");
 

@@ -1,47 +1,7 @@
 #ifndef F10_TAMBAHDOKTER_H
 #define F10_TAMBAHDOKTER_H
 
-#include <stdbool.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-
-
-#define MAX_OPSI 20
-#define MAX_USERNAME 50
-#define MAX_PASSWORD 50
-#define MAX_ROLE 10
-#define CAPACITY 100
-#define MAX_NAMA 50
-#define MAKS_PASIEN 3
-#define MAKS_RUANGAN 100
-
-typedef struct {
-    char username[MAX_USERNAME];
-    char password[MAX_PASSWORD];
-    char role[MAX_ROLE];
-} User;
-
-typedef struct {
-    User data[CAPACITY];
-    int count;
-} UserSet;
-
-typedef struct {
-    bool isLoggedIn;
-    User currentUser;
-} Session;
-
-typedef struct {
-    char namaDokter[MAX_NAMA];
-    char namaPasien[MAKS_PASIEN][MAX_NAMA];
-    int jumlahPasien;
-} Ruangan;
-
-typedef struct {
-    Ruangan data[MAKS_RUANGAN];
-    int jumlahRuangan;
-} RuanganList;
+#include "typedef.h"
 
 // Mendaftarkan user baru ke userSet
 // I.S. userSet terdefinisi, username unik
