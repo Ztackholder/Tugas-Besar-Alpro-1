@@ -39,7 +39,7 @@ void F04_lupaPassword(UserSet *userSet){
         }
     }
     if (idx== -1){
-        printf("Username tidak terdafatar!\n");
+        printf("Username tidak terdaftar!\n");
     } else {
         runLengthEncode(username, hasilEncode);
         if (strcmp(kodeUnik, hasilEncode)== 0){
