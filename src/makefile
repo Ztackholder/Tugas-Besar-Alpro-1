@@ -20,14 +20,14 @@ CFLAGS = -Wall -Wextra -std=c99
 
 # This is variable that specifies the source files to compile.
 SRCS = main.c \
-       F01_login.c \
-       F02_registerPasien.c \
-       F03_logout.c \
-       F04_lupaPassword.c \
-       F05_help.c \
-       F06_S01_denahRumahSakit.c \
-       F10_tambahDokter.c \
-       F18_exit.c \
+       login.c \
+       register-pasien.c \
+       logout.c \
+       lupa-password.c \
+       help.c \
+       denah-rumah-sakit.c \
+       tambah-dokter.c \
+       exit.c \
        utils.c
 
 # This is variable that specifies the object files to create.
