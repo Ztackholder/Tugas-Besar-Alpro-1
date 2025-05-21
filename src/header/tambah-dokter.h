@@ -1,7 +1,8 @@
 #ifndef TAMBAHDOKTER_H
 #define TAMBAHDOKTER_H
 
-#include "typedef.h"
+#include "user.h"
+#include "ruangan.h"
 #include "utils.h"
 
 // Menambahkan dokter baru oleh Manager

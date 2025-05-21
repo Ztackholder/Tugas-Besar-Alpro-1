@@ -1,7 +1,7 @@
 #ifndef REGISTERPASIEN_H
 #define REGISTERPASIEN_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Mendaftarkan akun baru untuk role Pasien
 // I.S. userSet terdefinisi

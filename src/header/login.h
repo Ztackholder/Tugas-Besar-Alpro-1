@@ -1,7 +1,7 @@
 #ifndef F01_LOGIN_H
 #define F01_LOGIN_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Melakukan proses login dengan memverifikasi username dan password
 // I.S. Belum login, userSet dan session terdefinisi

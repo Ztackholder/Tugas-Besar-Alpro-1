@@ -1,7 +1,7 @@
 #ifndef LUPAPASSWORD_H
 #define LUPAPASSWORD_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Melakukan run-length encoding pada string input
 // I.S. input string terdefinisi

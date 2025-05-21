@@ -1,7 +1,7 @@
 #ifndef HELP_H
 #define HELP_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Menampilkan menu bantuan sesuai role user
 // I.S. session terdefinisi
