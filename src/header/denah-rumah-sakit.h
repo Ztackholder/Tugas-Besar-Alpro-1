@@ -1,7 +1,7 @@
 #ifndef DENAHRUMAHSAKIT_H
 #define DENAHRUMAHSAKIT_H
 
-#include "typedef.h"
+#include "ruangan.h"
 #include "utils.h"
 
 // Menampilkan denah rumah sakit berbasis ruangan satu baris

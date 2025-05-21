@@ -1,7 +1,7 @@
 #ifndef EXIT_H
 #define EXIT_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Mengakhiri program dan menampilkan pesan keluar
 // I.S. variabel run bernilai true

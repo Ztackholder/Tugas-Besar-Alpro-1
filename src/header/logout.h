@@ -1,7 +1,7 @@
 #ifndef LOGOUT_H
 #define LOGOUT_H
 
-#include "typedef.h"
+#include "user.h"
 
 // Melakukan logout dari sesi saat ini
 // I.S. session dalam kondisi login
