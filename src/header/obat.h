@@ -25,7 +25,7 @@ typedef struct {
 
 typedef struct {
     char namaPenyakit[MAX_NAMA];
-    char daftarObat[5][MAX_NAMA]; // max 5 obat per penyakit
+    char daftarObat[5][MAX_NAMA];
     int jumlahObat;
 } PenyakitObatMap;
 
