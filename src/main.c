@@ -12,6 +12,8 @@
 #include "antrian.h"
 #include "utils.h"
 
+#define MAX_OPSI 50
+
 void lanjutkanProgram(char *opsi) {
     printf("Apakah anda ingin melanjutkan program? jika iya ketik opsi lain selain 'EXIT': ");
     scanf("%s", opsi);
