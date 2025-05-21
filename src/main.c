@@ -6,7 +6,10 @@
 #include "denah-rumah-sakit.h"
 #include "tambah-dokter.h"
 #include "exit.h"
-#include "typedef.h"
+#include "user.h"
+#include "ruangan.h"
+#include "obat.h"
+#include "antrian.h"
 #include "utils.h"
 
 void lanjutkanProgram(char *opsi) {
