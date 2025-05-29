@@ -1,25 +1,12 @@
 #ifndef PULANG_H
 #define PULANG_H
 
-#include <stdio.h>
-#include <stdbool.h>
+#include "penyakit.h"  // pastikan deklarasi peta mapping
+#include "user.h"      // untuk UserSet
+#include "antrian.h"   // untuk shift antrian
+#include "ruangan.h"   // untuk ruangan
+#include "obat.h"      // untuk inventory/perut
 
-#define MAX_OBAT 10
-
-typedef struct{
-    char nama[50];
-    int urutan_minum;
-} Obat;
-
-
-typedef struct{
-    bool sudah_diagnosis;
-    bool obat_habis;
-    Obat obat_diberikan[MAX_OBAT];
-    Obat obat_dikonsumsi[MAX_OBAT];
-    int jumlah_obat;
-} Pasien;
-
-void Pulang();
+void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySet, StackPerut *perutSet, PenyakitObatMap *peta, int jumlahPenyakit, RuanganList *ruanganList, DokterQueueMap *map, int jumlahDokter);
 
 #endif

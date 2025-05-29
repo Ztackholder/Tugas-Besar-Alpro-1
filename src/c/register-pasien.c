@@ -20,6 +20,8 @@ void F02_registerPasien(UserSet *userSet){
         return;
     }
 
-    registerUser(userSet, username, password, "Pasien");
+    int id = userSet->data[userSet->count-1].id + 1;
+
+    registerUser(userSet, id, username, password, "Pasien", "-");
     printf("Pasien %s berhasil ditambahkan!\n", username);
 }

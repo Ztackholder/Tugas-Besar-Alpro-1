@@ -7,6 +7,8 @@
 #include "antrian.h"
 
 bool isUsernameTaken(UserSet *userSet, char *username);
-void registerUser(UserSet *userSet, char *username, char *password, char *role);
+void registerUser(UserSet *userSet, int id, char *username, char *password, char *role, char *penyakit);
+void refreshDokterMap(DokterQueueMap *map, int *jumlahDokter, const UserSet *userSet);
+
 
 #endif

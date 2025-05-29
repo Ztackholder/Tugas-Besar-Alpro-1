@@ -13,53 +13,35 @@
 
 # ---------------------- Example makefile for a C project ----------------------
 
-# This is variable that specifies the compiler to use.
 CC = gcc
-# This is variable that specifies the compiler flags to use.
-CFLAGS = -Wall -Wextra -std=c99
+CFLAGS = -Wall -Wextra -std=c99 -Iheader
 
-# This is variable that specifies the source files to compile.
-SRCS = main.c \
-       login.c \
-       register-pasien.c \
-       logout.c \
-       lupa-password.c \
-       help.c \
-       denah-rumah-sakit.c \
-       tambah-dokter.c \
-       exit.c \
-       utils.c
+SRC_DIR = c
+OBJ_DIR = build
 
-# This is variable that specifies the object files to create.
-OBJS = $(SRCS:.c=.o)
+SRCS = main.c $(wildcard $(SRC_DIR)/*.c)
+OBJS = $(patsubst %.c,$(OBJ_DIR)/%.o,$(notdir $(SRCS)))
 
-# This is variable that specifies the name of the executable file.
 TARGET = rs-nimons
-
-# This is variable that specifies target compile directory.
 TARGET_DIR = build
 
-
-# TODO: Explore best practices for makefiles
-# HINT: Do step by step compilation and linking (e.g. compile all .c files to .o files, then link them together to create the executable)
-# HINT: Specify output directory for object files and executable (e.g. build/) and ignore the build directory in the git repository
-
-
-# This is default target that is used to compile the project.
 main: $(TARGET_DIR)/$(TARGET)
 	@echo "Build complete."
 
-# This rule compiles each .c file to .o and places it in build/
-$(TARGET_DIR)/%.o: %.c
-	@mkdir -p $(TARGET_DIR)
+# Compile .c files to .o in build/ (handle main.c separately)
+$(OBJ_DIR)/main.o: main.c
+	@mkdir -p $(OBJ_DIR)
 	$(CC) $(CFLAGS) -c $< -o $@
 
-# Rule to build the executable from object files
-$(TARGET_DIR)/$(TARGET): $(SRCS)
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c
+	@mkdir -p $(OBJ_DIR)
+	$(CC) $(CFLAGS) -c $< -o $@
+
+# Link all .o files into the executable
+$(TARGET_DIR)/$(TARGET): $(OBJS)
 	@mkdir -p $(TARGET_DIR)
 	$(CC) $(CFLAGS) $^ -o $@
 
-# This target is used to compile all the source files in the src directory and link them together.
 clean:
 	rm -rf build
 	rm -f *.o *.out *.exe *.a *.so *.dll *.dSYM *.pdb *.ilk *.idb *.lib *.exp

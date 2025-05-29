@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
+#include <strings.h>
 #include "lihat-user.h"
 
 // Comparator untuk ID menaik
@@ -15,16 +16,20 @@ int id_desc(const void *a, const void *b) {
 
 // Comparator untuk nama menaik
 int nama_asc(const void *a, const void *b) {
-    return strcasecmp(((User *)a)->nama, ((User *)b)->nama);
+    return strcasecmp(((User *)a)->username, ((User *)b)->username);
 }
 
 // Comparator untuk nama menurun
 int nama_desc(const void *a, const void *b) {
-    return strcasecmp(((User *)b)->nama, ((User *)a)->nama);
+    return strcasecmp(((User *)b)->username, ((User *)a)->username);
 }
 
 // Tampilan seluruh user
-void tampilkan_user(User users[], int n) {
+void F07_lihatUser(User users[], int n, Session session) {
+    if (strcmp(session.currentUser.role, "Manager") != 0) {
+        printf("Anda tidak memiliki akses untuk ini!\n");
+        return;
+    }
     printf(">>> LIHAT_USER\n");
     printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
     int kolom, urut;
@@ -43,13 +48,17 @@ void tampilkan_user(User users[], int n) {
 
     printf("ID | Nama     | Role   | Penyakit\n");
     for (int i = 0; i < n; ++i) {
-        printf("%d | %-8s | %-6s | %s\n", users[i].id, users[i].nama, users[i].role, strlen(users[i].penyakit) ? users[i].penyakit : "-");
+        printf("%d | %-8s | %-6s | %s\n", users[i].id, users[i].username, users[i].role, strlen(users[i].penyakit) ? users[i].penyakit : "-");
     }
 }
 
 // Tampilan lihat pasien
-void tampilkan_pasien(User users[], int n) {
-    User pasien[MAX_USERS];
+void F07_lihatPasien(User users[], int n, Session session) {
+    if (strcmp(session.currentUser.role, "Manager") != 0) {
+        printf("Anda tidak memiliki akses untuk ini!\n");
+        return;
+    }
+    User pasien[CAPACITY];
     int count = 0;
 
     for (int i = 0; i < n; ++i) {
@@ -75,13 +84,17 @@ void tampilkan_pasien(User users[], int n) {
 
     printf("ID | Nama     | Penyakit\n");
     for (int i = 0; i < count; ++i) {
-        printf("%d | %-8s | %s\n", pasien[i].id, pasien[i].nama, pasien[i].penyakit);
+        printf("%d | %-8s | %s\n", pasien[i].id, pasien[i].username, pasien[i].penyakit);
     }
 }
 
 // Tampilan lihat dokter
-void tampilkan_dokter(User users[], int n) {
-    User dokter[MAX_USERS];
+void F07_lihatDokter(User users[], int n, Session session) {
+    if (strcmp(session.currentUser.role, "Manager") != 0) {
+        printf("Anda tidak memiliki akses untuk ini!\n");
+        return;
+    }
+    User dokter[CAPACITY];
     int count = 0;
 
     for (int i = 0; i < n; ++i) {
@@ -107,6 +120,6 @@ void tampilkan_dokter(User users[], int n) {
 
     printf("ID | Nama\n");
     for (int i = 0; i < count; ++i) {
-        printf("%d | %s\n", dokter[i].id, dokter[i].nama);
+        printf("%d | %s\n", dokter[i].id, dokter[i].username);
     }
 }
