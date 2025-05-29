@@ -55,6 +55,14 @@ void clearScreen() {
 }
 
 void tampilkanHeader() {
+    printf(BOLD YELLOW
+"                        __                              \n"
+"_______  ______   ____ |__| _____   ____   ____   ______\n"
+"\\_  __ \\/  ___/  /    \\|  |/     \\ /  _ \\ /    \\ /  ___/\n"
+" |  | \\/\\___ \\  |   |  \\  |  Y Y  (  <_> )   |  \\\\___ \\ \n"
+" |__|  /______> |___|__/__|__|_|__/\\____/|___|__/______>\n"
+RESET);
+
     printf("\n" BOLD CYAN "╔═══════════════════════════════════════════════╗\n");
     printf(        "║      SELAMAT DATANG DI" YELLOW " RUMAH SAKIT NIMONS " CYAN "    ║\n");
     printf(        "╚═══════════════════════════════════════════════╝\n" RESET);
@@ -62,6 +70,7 @@ void tampilkanHeader() {
     printf("   Rumah Sakit Digital - Solusi Sehat Modern!\n");
     printf(BLUE "------------------------------------------------\n" RESET);
 }
+
 
 void tampilkanStatusLogin(Session session) {
     if (!session.isLoggedIn) {
