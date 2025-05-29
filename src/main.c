@@ -88,6 +88,8 @@ void delayAnimasi() {
 void tungguEnter() {
     printf(YELLOW "\nTekan ENTER untuk melanjutkan..." RESET);
     fflush(stdout);
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
     getchar();
     clearScreen();
     tampilkanHeader();
