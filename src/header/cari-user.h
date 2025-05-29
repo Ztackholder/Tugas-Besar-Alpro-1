@@ -3,25 +3,14 @@
 
 #include "boolean.h"
 
-#define MAX_USERS 100
+#include "user.h"
 
-typedef struct {
-    int id;
-    char nama[100];
-    char role[20];     // untuk role "Dokter" atau "Pasien"
-    char penyakit[100]; // Kosong kalau Dokter
-} User;
-
-typedef struct {
-    User data[MAX_USERS];
-    int count;
-} UserSet;
-
+int compareByIDAsc(const void *a, const void *b);
 int binarySearchByID(UserSet *userSet, int id);              // Mengembalikan indeks atau -1 jika tidak ditemukan
 int sequentialSearchByName(UserSet *userSet, char *name);    // Mengembalikan indeks atau -1 jika tidak ditemukan
 
-void cariUser(UserSet *userSet);
-void cariPasien(UserSet *userSet);
-void cariDokter(UserSet *userSet);
+void F08_cariUser(UserSet *userSet, Session session);
+void F08_cariPasien(UserSet *userSet, Session session);
+void F08_cariDokter(UserSet *userSet, Session session);
 
 #endif

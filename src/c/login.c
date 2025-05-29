@@ -3,6 +3,10 @@
 void F01_login(UserSet *userSet, Session *session){
     int i = 0;
     bool found = false;
+    if (session->isLoggedIn) {
+        printf("Anda sudah login sebagai %s! Silakan LOGOUT terlebih dahulu\n", session->currentUser.username);
+        return;
+    }
     
     char username[MAX_USERNAME];
     char password[MAX_PASSWORD];

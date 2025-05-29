@@ -7,13 +7,22 @@
 #include <stdlib.h>
 
 #define MAX_NAMA 100
-#define MAKS_PASIEN 3
 #define MAKS_RUANGAN 100
+#define MAKS_PASIEN 3
 
 typedef struct {
-    char namaDokter[MAX_NAMA];
-    char namaPasien[MAKS_PASIEN][MAX_NAMA];
-    int jumlahPasien;
+    char nama[50];
+} Pasien;
+
+typedef struct {
+    int id;
+    int kapasitas;
+    char dokter[50];
+    int jumlahPasienDalamRuangan;
+    Pasien pasienDalamRuangan[MAKS_PASIEN];
+    int jumlahAntrian;
+    Pasien antrian[MAKS_PASIEN];
+    bool adaDokter;
 } Ruangan;
 
 typedef struct {

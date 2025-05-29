@@ -10,11 +10,24 @@
 #define MAX_PASSWORD 50
 #define MAX_ROLE     20
 #define CAPACITY     100
+#define MAX_PENYAKIT 100
 
 typedef struct {
+    int id;
     char username[MAX_USERNAME];
     char password[MAX_PASSWORD];
     char role[MAX_ROLE];
+    char penyakit[MAX_PENYAKIT];
+    float suhu; 
+    int sistolik; 
+    int diastolik; 
+    int detakJantung; 
+    float saturasiOksigen;
+    int kadarGulaDarah;
+    float beratBadan; 
+    int tinggiBadan; 
+    int kolesterol; 
+    int trombosit;
 } User;
 
 typedef struct {
