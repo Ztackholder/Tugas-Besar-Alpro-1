@@ -2,7 +2,6 @@
 #include <string.h>
 #include <stdio.h>
 
-// Pastikan headernya menerima pointer RuanganList dan DokterQueueMap, serta jumlahDokter
 void S02_lihatAntrian(RuanganList *ruanganList, DokterQueueMap *dokterMap, int jumlahDokter, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -28,7 +27,6 @@ void S02_lihatAntrian(RuanganList *ruanganList, DokterQueueMap *dokterMap, int j
             }
         }
 
-        // Tampilkan pasien di antrian dari queue dokterMap
         printf("Pasien di antrian:\n");
         int idxDokter = -1;
         for (int d = 0; d < jumlahDokter; d++) {

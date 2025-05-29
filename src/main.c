@@ -1,3 +1,14 @@
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <time.h>
+#ifdef _WIN32
+#include <windows.h>
+#else
+#include <unistd.h>
+extern int usleep(unsigned int usec);
+#endif
+
 #include "login.h"
 #include "register-pasien.h"
 #include "logout.h"
@@ -26,9 +37,68 @@
 #define MAX_OPSI 50
 #define MAX_DOKTER 10
 
-void lanjutkanProgram(char *opsi) {
-    printf("Apakah anda ingin melanjutkan program? jika iya ketik opsi lain selain 'EXIT': ");
-    scanf("%s", opsi);
+#define CYAN    "\033[1;36m"
+#define GREEN   "\033[1;32m"
+#define YELLOW  "\033[1;33m"
+#define MAGENTA "\033[1;35m"
+#define BLUE    "\033[1;34m"
+#define RED     "\033[1;31m"
+#define RESET   "\033[0m"
+#define BOLD    "\033[1m"
+
+void clearScreen() {
+    #ifdef _WIN32
+        system("cls");
+    #else
+        system("clear");
+    #endif
+}
+
+void tampilkanHeader() {
+    printf("\n" BOLD CYAN "╔═══════════════════════════════════════════════╗\n");
+    printf(        "║      SELAMAT DATANG DI" YELLOW " RUMAH SAKIT NIMONS " CYAN "    ║\n");
+    printf(        "╚═══════════════════════════════════════════════╝\n" RESET);
+    printf(BLUE "------------------------------------------------\n" RESET);
+    printf("   Rumah Sakit Digital - Solusi Sehat Modern!\n");
+    printf(BLUE "------------------------------------------------\n" RESET);
+}
+
+void tampilkanStatusLogin(Session session) {
+    if (!session.isLoggedIn) {
+        printf(YELLOW "Status: Belum login\n" RESET);
+    } else {
+        printf(GREEN "Status: Login sebagai %s [%s]\n" RESET, session.currentUser.username, session.currentUser.role);
+    }
+}
+
+void delayAnimasi() {
+    printf("Memproses");
+    for (int i = 0; i < 3; i++) {
+        fflush(stdout);
+        printf(".");
+        #ifdef _WIN32
+        Sleep(250);
+        #else
+        usleep(250000);
+        #endif
+    }
+    printf("\n");
+}
+
+void tungguEnter() {
+    printf(YELLOW "\nTekan ENTER untuk melanjutkan..." RESET);
+    fflush(stdout);
+    getchar();
+    clearScreen();
+    tampilkanHeader();
+}
+
+void inputOpsi(Session session, char *opsi) {
+    tampilkanStatusLogin(session);
+    printf(CYAN "\nMasukkan perintah (atau ketik 'HELP' untuk daftar fitur):\n> " RESET);
+    fgets(opsi, MAX_OPSI, stdin);
+    size_t len = strlen(opsi);
+    if (len > 0 && opsi[len-1] == '\n') opsi[len-1] = '\0';
 }
 
 int main(int argc, char *argv[]) {
@@ -42,21 +112,19 @@ int main(int argc, char *argv[]) {
     int jumlahDokter = 0;
 
     if (argc < 2) {
-        printf("Penggunaan: ./nama_program <jumlah_ruangan>\n");
+        printf(RED "Penggunaan: ./nama_program <jumlah_ruangan>\n" RESET);
         return 1;
     }
 
     int jumlahRuanganDariArgumen = atoi(argv[1]);
     if (jumlahRuanganDariArgumen <= 0 || jumlahRuanganDariArgumen > MAKS_RUANGAN) {
-        printf("Jumlah ruangan tidak valid (harus antara 1 dan %d).\n", MAKS_RUANGAN);
+        printf(RED "Jumlah ruangan tidak valid (harus antara 1 dan %d).\n" RESET, MAKS_RUANGAN);
         return 1;
     }
     
     ruanganList.jumlahRuangan = jumlahRuanganDariArgumen;
     for (int i = 0; i < ruanganList.jumlahRuangan; i++) {
         ruanganList.data[i].id = i + 1;
-    }
-    for (int i = 0; i < ruanganList.jumlahRuangan; i++) {
         strcpy(ruanganList.data[i].dokter, "");
         ruanganList.data[i].jumlahPasienDalamRuangan = 0;
     }
@@ -84,7 +152,6 @@ int main(int argc, char *argv[]) {
     qsort(userSet.data, userSet.count, sizeof(User), compareByIDAsc);
 
     refreshDokterMap(dokterMap, &jumlahDokter, &userSet);
-
     for (int i = 0; i < jumlahDokter; i++) {
         dokterMap[i].antrian.head = 0;
         dokterMap[i].antrian.tail = 0;
@@ -104,126 +171,146 @@ int main(int argc, char *argv[]) {
     nama_obat[4] = "Lisinopril";
     nama_obat[5] = "Metformin";
 
-    // [obat_id, penyakit_id, urutan_minum]
     int data_mapping[][3] = {
-        {1, 1, 1},   // Oseltamivir untuk Influenza, urutan 1
-        {3, 2, 1},   // Remdesivir untuk COVID-19, urutan 1
-        {2, 1, 2},   // Vitamin C untuk Influenza, urutan 2
-        {4, 4, 2},   // Lisinopril untuk Diabetes Mellitus, urutan 2
-        {4, 3, 1},   // Lisinopril untuk Hipertensi, urutan 1
-        {5, 4, 1},   // Metformin untuk Diabetes Mellitus, urutan 1
-        {2, 5, 2},   // Vitamin C untuk Anemia, urutan 2
-        {3, 4, 3},   // Remdesivir untuk Diabetes Mellitus, urutan 3
-        {2, 4, 4},   // Vitamin C untuk Diabetes Mellitus, urutan 4
-        {3, 5, 1}    // Remdesivir untuk Anemia, urutan 1
+        {1, 1, 1},
+        {3, 2, 1},
+        {2, 1, 2},
+        {4, 4, 2},
+        {4, 3, 1},
+        {5, 4, 1},
+        {2, 5, 2},
+        {3, 4, 3},
+        {2, 4, 4},
+        {3, 5, 1}
     };
     int n_data_mapping = 10;
 
     PenyakitObatMap mappingObat[6];
-
     for (int i = 1; i <= 5; i++) {
         strcpy(mappingObat[i].penyakit, nama_penyakit[i]);
         mappingObat[i].jumlahObat = 0;
     }
-
     for (int i = 0; i < n_data_mapping; i++) {
         int obat_id = data_mapping[i][0];
         int penyakit_id = data_mapping[i][1];
         int urutan = data_mapping[i][2];
         strcpy(mappingObat[penyakit_id].daftarObat[urutan - 1], nama_obat[obat_id]);
         if (mappingObat[penyakit_id].jumlahObat < urutan)
-        mappingObat[penyakit_id].jumlahObat = urutan;
+            mappingObat[penyakit_id].jumlahObat = urutan;
     }
 
     InventoryObat inventorySet[CAPACITY] = {0};
     StackPerut perutSet[CAPACITY] = {0};
-
     session.isLoggedIn = false;
-    printf("************************************\n");
-    printf("Selamat Datang di Rumah Sakit Nimons\n");
-    printf("************************************\n");
-    printf("Silakan memilih opsi, jika butuh bantuan untuk opsi ketik 'HELP'\n");
-    printf("Opsi yang dipilih: ");
-    scanf("%s", opsi);
+    
+    clearScreen();
+    tampilkanHeader();
 
     while (run) {
+        inputOpsi(session, opsi);
+
         if (strcmp(opsi, "LOGIN") == 0) {
+            delayAnimasi();
             F01_login(&userSet, &session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "REGISTER_PASIEN") == 0) {
+            delayAnimasi();
             F02_registerPasien(&userSet);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LOGOUT") == 0) {
+            delayAnimasi();
             F03_logout(&session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LUPA_PASSWORD") == 0) {
+            delayAnimasi();
             F04_lupaPassword(&userSet);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "HELP") == 0) {
+            delayAnimasi();
             F05_help(session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_DENAH") == 0){
+            delayAnimasi();
             S01_lihatDenah(ruanganList);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_RUANGAN") == 0) {
+            delayAnimasi();
             S01_lihatRuangan(&ruanganList);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_USER") == 0) {
+            delayAnimasi();
             F07_lihatUser(userSet.data, userSet.count, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_PASIEN") == 0) {
+            delayAnimasi();
             F07_lihatPasien(userSet.data, userSet.count, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_DOKTER") == 0) {
+            delayAnimasi();
             F07_lihatDokter(userSet.data, userSet.count, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "CARI_USER") == 0) {
+            delayAnimasi();
             F08_cariUser(&userSet, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "CARI_PASIEN") == 0) {
+            delayAnimasi();
             F08_cariPasien(&userSet, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "CARI_DOKTER") == 0) {
+            delayAnimasi();
             F08_cariDokter(&userSet, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "LIHAT_ANTRIAN") == 0) {
+            delayAnimasi();
             S02_lihatAntrian(&ruanganList, dokterMap, jumlahDokter, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "TAMBAH_DOKTER") == 0) {
+            delayAnimasi();
             F10_tambahDokter(&userSet, session);
             refreshDokterMap(dokterMap, &jumlahDokter, &userSet);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "ASSIGN_DOKTER") == 0) {
+            delayAnimasi();
             F10_assignDokter(&userSet, &ruanganList);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "DIAGNOSIS") == 0) {
+            delayAnimasi();
             F11_diagnosis(session, &ruanganList, &userSet);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "NGOBATIN") == 0) {
+            delayAnimasi();
             F12_ngobatin(&ruanganList, &userSet, mappingObat, JUMLAH_PENYAKIT, inventorySet, session);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "PULANGDOK") == 0) {
+            delayAnimasi();
             F13_pulangDok(session, &userSet, inventorySet, perutSet, mappingObat, JUMLAH_PENYAKIT, &ruanganList, dokterMap, jumlahDokter);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "DAFTAR_CHECKUP") == 0) {
+            delayAnimasi();
             F14_daftarCheckUp(&session, &userSet, dokterMap, jumlahDokter, &ruanganList);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "ANTRIAN") == 0) {
+            delayAnimasi();
             F15_antrian(session, &ruanganList, dokterMap, jumlahDokter);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "MINUM_OBAT") == 0) {
+            delayAnimasi();
             int id = session.currentUser.id;
             F16_minumObat(&inventorySet[id], &perutSet[id]);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "PENAWAR") == 0) {
+            delayAnimasi();
             int id = session.currentUser.id;
             F17_penawar(&perutSet[id], &inventorySet[id]);
-            lanjutkanProgram(opsi);
+            tungguEnter();
         } else if (strcmp(opsi, "EXIT") == 0) {
+            delayAnimasi();
             F18_exitProgram(&run);
         } else {
-            printf("Opsi tidak dikenali. Silakan coba lagi.\n");
-            lanjutkanProgram(opsi);
+            delayAnimasi();
+            printf(RED "Opsi tidak dikenali. Silakan coba lagi.\n" RESET);
+            tungguEnter();
         }
     }
     return 0;

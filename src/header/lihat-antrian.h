@@ -7,7 +7,6 @@
 #include "user.h"
 #include "denah-rumah-sakit.h"
 
-// Menampilkan seluruh ruangan yang ada dokter
 void S02_lihatAntrian(RuanganList *ruanganList, DokterQueueMap *dokterMap, int jumlahDokter, Session session);
 
 

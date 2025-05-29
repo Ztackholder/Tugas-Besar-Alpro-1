@@ -4,27 +4,22 @@
 #include <strings.h>
 #include "lihat-user.h"
 
-// Comparator untuk ID menaik
 int id_asc(const void *a, const void *b) {
     return ((User *)a)->id - ((User *)b)->id;
 }
 
-// Comparator untuk ID menurun
 int id_desc(const void *a, const void *b) {
     return ((User *)b)->id - ((User *)a)->id;
 }
 
-// Comparator untuk nama menaik
 int nama_asc(const void *a, const void *b) {
     return strcasecmp(((User *)a)->username, ((User *)b)->username);
 }
 
-// Comparator untuk nama menurun
 int nama_desc(const void *a, const void *b) {
     return strcasecmp(((User *)b)->username, ((User *)a)->username);
 }
 
-// Tampilan seluruh user
 void F07_lihatUser(User users[], int n, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -52,7 +47,6 @@ void F07_lihatUser(User users[], int n, Session session) {
     }
 }
 
-// Tampilan lihat pasien
 void F07_lihatPasien(User users[], int n, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -88,7 +82,6 @@ void F07_lihatPasien(User users[], int n, Session session) {
     }
 }
 
-// Tampilan lihat dokter
 void F07_lihatDokter(User users[], int n, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");

@@ -1,7 +1,6 @@
 #include "ngobatin.h"
 
 void F12_ngobatin(RuanganList *ruanganList, UserSet *userSet, PenyakitObatMap *peta, int jumlahPenyakit, InventoryObat *inventorySet, Session session) {
-    // Cari ruangan dokter
     Ruangan *ruanganDokter = NULL;
     for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
         if (strcmp(ruanganList->data[i].dokter, session.currentUser.username) == 0) {
@@ -33,7 +32,6 @@ void F12_ngobatin(RuanganList *ruanganList, UserSet *userSet, PenyakitObatMap *p
 
     printf("Pasien memiliki penyakit %s\n", userPasien->penyakit);
 
-    // Cari mapping penyakit - obat
     int idxPenyakit = -1;
     for (int i = 0; i < jumlahPenyakit; i++) {
         if (strcmp(peta[i].penyakit, userPasien->penyakit) == 0) {
@@ -50,7 +48,6 @@ void F12_ngobatin(RuanganList *ruanganList, UserSet *userSet, PenyakitObatMap *p
     printf("Obat yang harus diberikan:\n");
     for (int j = 0; j < peta[idxPenyakit].jumlahObat; j++) {
         printf("%d. %s\n", j + 1, peta[idxPenyakit].daftarObat[j]);
-        // Tambahkan ke inventory pasien
         if (inventorySet[userPasien->id].jumlah < MAX_INVENTORY) {
             strcpy(inventorySet[userPasien->id].namaObat[inventorySet[userPasien->id].jumlah], peta[idxPenyakit].daftarObat[j]);
             inventorySet[userPasien->id].jumlah++;

@@ -1,6 +1,6 @@
 #include "lupa-password.h"
 
-void runLengthEncode(char input[], char output[]){ //input adalah username asli dari user yang akan di-encode.
+void runLengthEncode(char input[], char output[]){
     int i = 0;
     int j = 0;
     int len = strlen(input);
@@ -43,20 +43,16 @@ void F04_lupaPassword(UserSet *userSet){
     } else {
         runLengthEncode(username, hasilEncode);
         if (strcmp(kodeUnik, hasilEncode)== 0){
-            //salam untuk role manager
             if (strcmp(userSet->data[idx].role, "Manager")==0){
                 printf("Halo Manager %s, silahkan daftarkan ulang password anda!\n", username);
             }
-            //salam untuk role dokter
             else if(strcmp(userSet->data[idx].role, "Dokter")==0){
                 printf("Halo Dokter %s, silahkan daftarkan ulang password anda!\n",username);
             }
-            //salam untuk role pasien
             else {
                 printf("Halo %s, silahkan daftarkan ulang password anda!\n",username);
             }
 
-            //input password baru
             char newPassword[MAX_PASSWORD];
             printf("Password Baru: ");
             scanf("%s", newPassword);

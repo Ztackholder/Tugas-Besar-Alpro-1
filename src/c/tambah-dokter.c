@@ -40,9 +40,8 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
     scanf("%s", username);
     printf("Ruangan: ");
     scanf("%d", &nomorRuangan);
-    nomorRuangan--; // konversi ke indeks 0
+    nomorRuangan--;
 
-    // Validasi dokter
     for (int i = 0; i < userSet->count; i++) {
         if (strcmp(userSet->data[i].username, username) == 0 &&
             strcmp(userSet->data[i].role, "Dokter") == 0) {
@@ -56,13 +55,11 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
         return;
     }
 
-    // Validasi ruangan
     if (nomorRuangan < 0 || nomorRuangan >= ruanganList->jumlahRuangan) {
         printf("Nomor ruangan di luar jangkauan!\n");
         return;
     }
 
-    // Cek apakah dokter sudah diassign ke ruangan lain
     for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
         if (strcmp(ruanganList->data[i].dokter, username) == 0) {
             printf("Dokter %s sudah diassign ke ruangan %d!\n", username, i + 1);
@@ -70,16 +67,13 @@ void F10_assignDokter(UserSet *userSet, RuanganList *ruanganList) {
         }
     }
 
-    // Cek apakah ruangan sudah ditempati
     if (strcmp(ruanganList->data[nomorRuangan].dokter, "") != 0) {
         printf("Ruangan %d sudah ditempati oleh dokter %s!\n", nomorRuangan + 1, ruanganList->data[nomorRuangan].dokter);
         return;
     }
 
-    // Assign dokter ke ruangan
     strcpy(ruanganList->data[nomorRuangan].dokter, username);
-    // SET KAPASITAS RUANGAN! (misal 3, atau sesuai kebutuhan)
-    ruanganList->data[nomorRuangan].kapasitas = 3;  // <-- Tambahkan baris ini!
+    ruanganList->data[nomorRuangan].kapasitas = 3;
     printf("Dokter %s berhasil diassign ke ruangan %d!\n", username, nomorRuangan + 1);
 }
 

@@ -19,12 +19,10 @@ void F16_minumObat(InventoryObat *inventory, StackPerut *perut) {
         return;
     }
 
-    // Masukkan ke stack perut (push)
     if (perut->top < MAX_PERUT) {
         strcpy(perut->namaObat[perut->top], inventory->namaObat[pilihan-1]);
         perut->top++;
         printf("GLEKGLEKGLEK... %s berhasil diminum!!!\n", inventory->namaObat[pilihan-1]);
-        // Hapus dari inventory (geser array)
         for (int i = pilihan - 1; i < inventory->jumlah - 1; i++) {
             strcpy(inventory->namaObat[i], inventory->namaObat[i+1]);
         }
