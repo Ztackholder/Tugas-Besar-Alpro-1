@@ -31,9 +31,12 @@ int sequentialSearchByName(UserSet *userSet, char *name) {
     return -1;
 }
 
-void printUser(User *user) {
-    printf("ID | Nama     | Role    | Penyakit\n");
-    printf("%d | %s | %s | %s\n", user->id, user->username, user->role, user->penyakit[0] ? user->penyakit : "-");
+static void printUserTableHeader() {
+    printf("ID  | %-12s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
+    printf("----|--------------|------------|----------------------\n");
+}
+static void printUserRow(const User *user) {
+    printf("%-3d | %-12s | %-10s | %-20s\n", user->id, user->username, user->role, user->penyakit[0] ? user->penyakit : "-");
 }
 
 void F08_cariUser(UserSet *userSet, Session session) {
@@ -51,7 +54,8 @@ void F08_cariUser(UserSet *userSet, Session session) {
         int idx = binarySearchByID(userSet, id);
         if (idx != -1) {
             printf("Menampilkan pengguna dengan nomor ID %d...\n", id);
-            printUser(&userSet->data[idx]);
+            printUserTableHeader();
+            printUserRow(&userSet->data[idx]);
         } else {
             printf("Tidak ditemukan pengguna dengan ID %d!\n", id);
         }
@@ -62,7 +66,8 @@ void F08_cariUser(UserSet *userSet, Session session) {
         int idx = sequentialSearchByName(userSet, nama);
         if (idx != -1) {
             printf("Menampilkan pengguna dengan nama %s...\n", nama);
-            printUser(&userSet->data[idx]);
+            printUserTableHeader();
+            printUserRow(&userSet->data[idx]);
         } else {
             printf("Tidak ditemukan pengguna dengan nama %s!\n", nama);
         }
@@ -79,7 +84,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
     scanf("%d", &pilihan);
     if (pilihan == 3) {
         char penyakit[100];
-        printf(">>> Masukkan username penyakit: ");
+        printf(">>> Masukkan nama penyakit: ");
         scanf(" %[^\n]", penyakit);
 
         User filtered[CAPACITY];
@@ -100,7 +105,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
         printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
         int sortKey;
         scanf("%d", &sortKey);
-        printf("Urutan sort ID?\n1. ASC (A-Z)\n2. DESC (Z-A)\n>>> Pilihan: ");
+        printf("Urutan sort?\n1. ASC (A-Z/0-9)\n2. DESC (Z-A/9-0)\n>>> Pilihan: ");
         int order;
         scanf("%d", &order);
 
@@ -121,9 +126,9 @@ void F08_cariPasien(UserSet *userSet, Session session) {
         }
 
         printf("Menampilkan pasien dengan penyakit %s...\n", penyakit);
-        printf("ID | Nama     | Penyakit\n");
+        printUserTableHeader();
         for (int i = 0; i < filteredCount; i++) {
-            printf("%d | %s | %s\n", filtered[i].id, filtered[i].username, filtered[i].penyakit);
+            printUserRow(&filtered[i]);
         }
 
     } else if (pilihan == 1) {
@@ -131,22 +136,28 @@ void F08_cariPasien(UserSet *userSet, Session session) {
         printf(">>> Masukkan nomor ID user: ");
         scanf("%d", &id);
         int idx = binarySearchByID(userSet, id);
-        if (idx != -1) {
-            printf("Menampilkan pengguna dengan nomor ID %d...\n", id);
-            printUser(&userSet->data[idx]);
+        if (idx != -1 && strcmp(userSet->data[idx].role, "Pasien") == 0) {
+            printf("Menampilkan pasien dengan nomor ID %d...\n", id);
+            printUserTableHeader();
+            printUserRow(&userSet->data[idx]);
         } else {
-            printf("Tidak ditemukan pengguna dengan ID %d!\n", id);
+            printf("Tidak ditemukan pasien dengan ID %d!\n", id);
         }
     } else {
         char nama[100];
         printf(">>> Masukkan nama user: ");
         scanf(" %[^\n]", nama);
-        int idx = sequentialSearchByName(userSet, nama);
-        if (idx != -1) {
-            printf("Menampilkan pengguna dengan nama %s...\n", nama);
-            printUser(&userSet->data[idx]);
-        } else {
-            printf("Tidak ditemukan pengguna dengan nama %s!\n", nama);
+        int found = 0;
+        printUserTableHeader();
+        for (int i = 0; i < userSet->count; i++) {
+            if (strcmp(userSet->data[i].role, "Pasien") == 0 &&
+                strcmp(userSet->data[i].username, nama) == 0) {
+                printUserRow(&userSet->data[i]);
+                found = 1;
+            }
+        }
+        if (!found) {
+            printf("Tidak ditemukan pasien dengan nama %s!\n", nama);
         }
     }
 }
@@ -163,25 +174,31 @@ void F08_cariDokter(UserSet *userSet, Session session) {
         int id;
         printf(">>> Masukkan nomor ID dokter: ");
         scanf("%d", &id);
+        int found = 0;
+        printUserTableHeader();
         for (int i = 0; i < userSet->count; i++) {
             if (userSet->data[i].id == id && strcmp(userSet->data[i].role, "Dokter") == 0) {
-                printf("Menampilkan dokter dengan ID %d...\n", id);
-                printf("ID | Nama\n%d | %s\n", userSet->data[i].id, userSet->data[i].username);
-                return;
+                printUserRow(&userSet->data[i]);
+                found = 1;
             }
         }
-        printf("Tidak ditemukan dokter dengan ID %d!\n", id);
+        if (!found) {
+            printf("Tidak ditemukan dokter dengan ID %d!\n", id);
+        }
     } else {
         char nama[100];
-        printf(">>> Masukkan username dokter: ");
+        printf(">>> Masukkan nama dokter: ");
         scanf(" %[^\n]", nama);
+        int found = 0;
+        printUserTableHeader();
         for (int i = 0; i < userSet->count; i++) {
             if (strcmp(userSet->data[i].username, nama) == 0 && strcmp(userSet->data[i].role, "Dokter") == 0) {
-                printf("Menampilkan dokter dengan username %s...\n", nama);
-                printf("ID | Nama\n%d | %s\n", userSet->data[i].id, userSet->data[i].username);
-                return;
+                printUserRow(&userSet->data[i]);
+                found = 1;
             }
         }
-        printf("Tidak ditemukan dokter dengan username %s!\n", nama);
+        if (!found) {
+            printf("Tidak ditemukan dokter dengan nama %s!\n", nama);
+        }
     }
 }

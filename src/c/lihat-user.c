@@ -4,6 +4,8 @@
 #include <strings.h>
 #include "lihat-user.h"
 
+#define CAPACITY 100
+
 int id_asc(const void *a, const void *b) {
     return ((User *)a)->id - ((User *)b)->id;
 }
@@ -18,6 +20,33 @@ int nama_asc(const void *a, const void *b) {
 
 int nama_desc(const void *a, const void *b) {
     return strcasecmp(((User *)b)->username, ((User *)a)->username);
+}
+
+static void printUserTableHeader() {
+    printf("ID  | %-12s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
+    printf("----|--------------|------------|----------------------\n");
+}
+
+static void printUserRow(const User *user) {
+    printf("%-3d | %-12s | %-10s | %-20s\n", user->id, user->username, user->role, strlen(user->penyakit) ? user->penyakit : "-");
+}
+
+void printPasienTableHeader() {
+    printf("ID  | %-12s | %-20s\n", "Nama", "Penyakit");
+    printf("----|--------------|----------------------\n");
+}
+
+void printPasienRow(const User *user) {
+    printf("%-3d | %-12s | %-20s\n", user->id, user->username, strlen(user->penyakit) ? user->penyakit : "-");
+}
+
+void printDokterTableHeader() {
+    printf("ID  | %-12s\n", "Nama");
+    printf("----|--------------\n");
+}
+
+void printDokterRow(const User *user) {
+    printf("%-3d | %-12s\n", user->id, user->username);
 }
 
 void F07_lihatUser(User users[], int n, Session session) {
@@ -41,9 +70,9 @@ void F07_lihatUser(User users[], int n, Session session) {
         printf("\nMenampilkan semua pengguna dengan nama terurut %s...\n", urut == 1 ? "ascending" : "descending");
     }
 
-    printf("ID | Nama     | Role   | Penyakit\n");
+    printUserTableHeader();
     for (int i = 0; i < n; ++i) {
-        printf("%d | %-8s | %-6s | %s\n", users[i].id, users[i].username, users[i].role, strlen(users[i].penyakit) ? users[i].penyakit : "-");
+        printUserRow(&users[i]);
     }
 }
 
@@ -76,9 +105,9 @@ void F07_lihatPasien(User users[], int n, Session session) {
         printf("\nMenampilkan pasien dengan nama terurut %s...\n", urut == 1 ? "ascending" : "descending");
     }
 
-    printf("ID | Nama     | Penyakit\n");
+    printPasienTableHeader();
     for (int i = 0; i < count; ++i) {
-        printf("%d | %-8s | %s\n", pasien[i].id, pasien[i].username, pasien[i].penyakit);
+        printPasienRow(&pasien[i]);
     }
 }
 
@@ -111,8 +140,8 @@ void F07_lihatDokter(User users[], int n, Session session) {
         printf("\nMenampilkan dokter dengan nama terurut %s...\n", urut == 1 ? "ascending" : "descending");
     }
 
-    printf("ID | Nama\n");
+    printDokterTableHeader();
     for (int i = 0; i < count; ++i) {
-        printf("%d | %s\n", dokter[i].id, dokter[i].username);
+        printDokterRow(&dokter[i]);
     }
 }

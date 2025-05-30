@@ -83,7 +83,7 @@ void delayAnimasi() {
 }
 
 void tungguEnter() {
-    printf(YELLOW "\nTekan ENTER untuk melanjutkan..." RESET);
+    printf(YELLOW "\nTekan ENTER untuk melanjutkan... (Jika satu kali ENTER tidak cukup, pencet ENTER LAGI)" RESET);
     fflush(stdout);
     int c;
     while ((c = getchar()) != '\n' && c != EOF);
