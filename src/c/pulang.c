@@ -42,6 +42,42 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
         printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
         return;
     }
+    if (strcmp(user->penyakit, "Sehat") == 0) {
+        printf("Dokter sedang memeriksa keadaanmu...\n\n");
+        printf("Kamu sudah dinyatakan sehat dan tidak perlu obat!\n");
+        printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+
+        resetDataPasien(user, &inventorySet[user->id], &perutSet[user->id]);
+
+        for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
+            Ruangan *r = &ruanganList->data[i];
+            for (int j = 0; j < r->jumlahPasienDalamRuangan; j++) {
+                if (strcmp(r->pasienDalamRuangan[j].nama, user->username) == 0) {
+                    for (int k = j; k < r->jumlahPasienDalamRuangan - 1; k++)
+                        r->pasienDalamRuangan[k] = r->pasienDalamRuangan[k + 1];
+                    r->jumlahPasienDalamRuangan--;
+                    break;
+                }
+            }
+        }
+        for (int i = 0; i < jumlahDokter; i++) {
+            AntrianPasien *antrian = &map[i].antrian;
+            int pos = antrian->head;
+            int count = (antrian->tail - antrian->head + MAX_ANTRIAN) % MAX_ANTRIAN;
+            for (int j = 0; j < count; j++) {
+                if (strcmp(antrian->namaPasien[pos], user->username) == 0) {
+                    for (int k = j; k < count - 1; k++) {
+                        strcpy(antrian->namaPasien[(antrian->head + k) % MAX_ANTRIAN], antrian->namaPasien[(antrian->head + k + 1) % MAX_ANTRIAN]);
+                    }
+                    antrian->tail = (antrian->tail - 1 + MAX_ANTRIAN) % MAX_ANTRIAN;
+                    break;
+                }
+                pos = (pos + 1) % MAX_ANTRIAN;
+            }
+        }
+        return;
+    }
+
 
     InventoryObat *inv = &inventorySet[user->id];
     StackPerut *perut = &perutSet[user->id];

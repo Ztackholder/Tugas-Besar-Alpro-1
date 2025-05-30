@@ -84,7 +84,7 @@ void F11_diagnosis(Session session, RuanganList *ruanganList, UserSet *userSet) 
         }
         if (!didiagnosis) {
             printf("%s tidak terdiagnosis penyakit apapun!\n", pasienUser->username);
-            strcpy(pasienUser->penyakit, "-");
+            strcpy(pasienUser->penyakit, "Sehat");
         }
     }
 

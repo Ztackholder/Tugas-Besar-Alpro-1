@@ -148,7 +148,11 @@ void F14_daftarCheckUp(Session *session, UserSet *userSet, DokterQueueMap *map, 
 
     for (int i = 0; i < userSet->count; i++) {
         if (userSet->data[i].id == session->currentUser.id) {
-            inputDataMedis(&userSet->data[i]);
+            if (userSet->data[i].suhu < 35 || userSet->data[i].suhu > 40) {
+                inputDataMedis(&userSet->data[i]);
+            } else {
+                printf("Data check-up Anda sudah ada, langsung ke pemilihan dokter.\n");
+            }
             break;
         }
     }

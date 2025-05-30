@@ -26,7 +26,7 @@ void F01_login(UserSet *userSet, Session *session){
                     printf("Selamat pagi Manager %s!\n", username);
                 }
                 else if (strcmp(userSet->data[i].role, "Dokter")==0){
-                    printf("Selamat pagi Dokter %s\n", username);
+                    printf("Selamat pagi Dokter %s!\n", username);
                 }
                 else{
                     printf("Selamat pagi %s! Ada keluhan apa?\n", username);

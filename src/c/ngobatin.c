@@ -23,10 +23,19 @@ void F12_ngobatin(RuanganList *ruanganList, UserSet *userSet, PenyakitObatMap *p
         }
     }
 
+    if (inventorySet[userPasien->id].jumlah > 0) {
+        printf("Pasien sudah diberikan obat! Tidak bisa diberikan obat lagi.\n");
+        return;
+    }
+
     printf("Dokter sedang mengobati pasien!\n");
 
     if (strcmp(userPasien->penyakit, "-") == 0) {
-        printf("Pasien tidak memiliki penyakit!\nPasien belum di diagnosis!\n");
+        printf("Pasien belum di diagnosis!\n");
+        return;
+        }
+    if (strcmp(userPasien->penyakit, "Sehat") == 0) {
+        printf("Pasien sudah didiagnosis dan dinyatakan sehat, tidak perlu diberi obat.\n");
         return;
     }
 

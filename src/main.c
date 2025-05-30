@@ -148,6 +148,154 @@ int main(int argc, char *argv[]) {
     registerUser(&userSet, 100, "pendatang", "pendatangbaru", "Pasien", "-");
     registerUser(&userSet, 20, "popokan", "passpopokan", "Pasien", "-");
 
+    for (int i = 0; i < userSet.count; i++) {
+        if (strcmp(userSet.data[i].username, "stewart") == 0) {
+            userSet.data[i].suhu = 36.1;
+            userSet.data[i].sistolik = 92;
+            userSet.data[i].diastolik = 77;
+            userSet.data[i].detakJantung = 66;
+            userSet.data[i].saturasiOksigen = 93.7;
+            userSet.data[i].kadarGulaDarah = 127;
+            userSet.data[i].beratBadan = 52.4;
+            userSet.data[i].tinggiBadan = 177;
+            userSet.data[i].kolesterol = 193;
+            userSet.data[i].trombosit = 328;
+        }
+        if (strcmp(userSet.data[i].username, "tuart") == 0) {
+            userSet.data[i].suhu = 36.1;
+            userSet.data[i].sistolik = 92;
+            userSet.data[i].diastolik = 77;
+            userSet.data[i].detakJantung = 66;
+            userSet.data[i].saturasiOksigen = 93.7;
+            userSet.data[i].kadarGulaDarah = 127;
+            userSet.data[i].beratBadan = 52.4;
+            userSet.data[i].tinggiBadan = 177;
+            userSet.data[i].kolesterol = 193;
+            userSet.data[i].trombosit = 328;
+        }
+        if (strcmp(userSet.data[i].username, "gro") == 0) {
+            userSet.data[i].suhu = 36.6;
+            userSet.data[i].sistolik = 126;
+            userSet.data[i].diastolik = 85;
+            userSet.data[i].detakJantung = 67;
+            userSet.data[i].saturasiOksigen = 96.5;
+            userSet.data[i].kadarGulaDarah = 175;
+            userSet.data[i].beratBadan = 45.7;
+            userSet.data[i].tinggiBadan = 156;
+            userSet.data[i].kolesterol = 235;
+            userSet.data[i].trombosit = 212;
+        }
+        if (strcmp(userSet.data[i].username, "kebin") == 0) {
+            userSet.data[i].suhu = 36.4;
+            userSet.data[i].sistolik = 96;
+            userSet.data[i].diastolik = 68;
+            userSet.data[i].detakJantung = 94;
+            userSet.data[i].saturasiOksigen = 92.3;
+            userSet.data[i].kadarGulaDarah = 162;
+            userSet.data[i].beratBadan = 64.1;
+            userSet.data[i].tinggiBadan = 158;
+            userSet.data[i].kolesterol = 240;
+            userSet.data[i].trombosit = 380;
+        }
+        if (strcmp(userSet.data[i].username, "nikeb") == 0) {
+            userSet.data[i].suhu = 36.4;
+            userSet.data[i].sistolik = 96;
+            userSet.data[i].diastolik = 68;
+            userSet.data[i].detakJantung = 94;
+            userSet.data[i].saturasiOksigen = 92.3;
+            userSet.data[i].kadarGulaDarah = 162;
+            userSet.data[i].beratBadan = 64.1;
+            userSet.data[i].tinggiBadan = 158;
+            userSet.data[i].kolesterol = 240;
+            userSet.data[i].trombosit = 380;
+        }
+        if (strcmp(userSet.data[i].username, "pop") == 0) {
+            userSet.data[i].suhu = 36.9;
+            userSet.data[i].sistolik = 110;
+            userSet.data[i].diastolik = 85;
+            userSet.data[i].detakJantung = 73;
+            userSet.data[i].saturasiOksigen = 98.7;
+            userSet.data[i].kadarGulaDarah = 152;
+            userSet.data[i].beratBadan = 62.8;
+            userSet.data[i].tinggiBadan = 157;
+            userSet.data[i].kolesterol = 184;
+            userSet.data[i].trombosit = 390;
+        }
+        if (strcmp(userSet.data[i].username, "minonette") == 0) {
+            userSet.data[i].suhu = 36.7;
+            userSet.data[i].sistolik = 93;
+            userSet.data[i].diastolik = 87;
+            userSet.data[i].detakJantung = 63;
+            userSet.data[i].saturasiOksigen = 97.8;
+            userSet.data[i].kadarGulaDarah = 136;
+            userSet.data[i].beratBadan = 77.0;
+            userSet.data[i].tinggiBadan = 172;
+            userSet.data[i].kolesterol = 227;
+            userSet.data[i].trombosit = 380;
+        }
+        if (strcmp(userSet.data[i].username, "tobo") == 0) {
+            userSet.data[i].suhu = 36.8;
+            userSet.data[i].sistolik = 114;
+            userSet.data[i].diastolik = 74;
+            userSet.data[i].detakJantung = 61;
+            userSet.data[i].saturasiOksigen = 94.6;
+            userSet.data[i].kadarGulaDarah = 100;
+            userSet.data[i].beratBadan = 80.6;
+            userSet.data[i].tinggiBadan = 173;
+            userSet.data[i].kolesterol = 152;
+            userSet.data[i].trombosit = 386;
+        }
+        if (strcmp(userSet.data[i].username, "ropik") == 0) {
+            userSet.data[i].suhu = 36.2;
+            userSet.data[i].sistolik = 103;
+            userSet.data[i].diastolik = 87;
+            userSet.data[i].detakJantung = 65;
+            userSet.data[i].saturasiOksigen = 96.6;
+            userSet.data[i].kadarGulaDarah = 102;
+            userSet.data[i].beratBadan = 72.3;
+            userSet.data[i].tinggiBadan = 184;
+            userSet.data[i].kolesterol = 150;
+            userSet.data[i].trombosit = 292;
+        }
+        if (strcmp(userSet.data[i].username, "opor") == 0) {
+            userSet.data[i].suhu = 36.2;
+            userSet.data[i].sistolik = 103;
+            userSet.data[i].diastolik = 87;
+            userSet.data[i].detakJantung = 65;
+            userSet.data[i].saturasiOksigen = 96.6;
+            userSet.data[i].kadarGulaDarah = 102;
+            userSet.data[i].beratBadan = 72.3;
+            userSet.data[i].tinggiBadan = 184;
+            userSet.data[i].kolesterol = 150;
+            userSet.data[i].trombosit = 292;
+        }
+        if (strcmp(userSet.data[i].username, "tobokan") == 0) {
+            userSet.data[i].suhu = 36.8;
+            userSet.data[i].sistolik = 114;
+            userSet.data[i].diastolik = 74;
+            userSet.data[i].detakJantung = 61;
+            userSet.data[i].saturasiOksigen = 94.6;
+            userSet.data[i].kadarGulaDarah = 100;
+            userSet.data[i].beratBadan = 80.6;
+            userSet.data[i].tinggiBadan = 173;
+            userSet.data[i].kolesterol = 152;
+            userSet.data[i].trombosit = 386;
+        }
+        if (strcmp(userSet.data[i].username, "popokan") == 0) {
+            userSet.data[i].suhu = 36.9;
+            userSet.data[i].sistolik = 110;
+            userSet.data[i].diastolik = 85;
+            userSet.data[i].detakJantung = 73;
+            userSet.data[i].saturasiOksigen = 98.7;
+            userSet.data[i].kadarGulaDarah = 152;
+            userSet.data[i].beratBadan = 62.8;
+            userSet.data[i].tinggiBadan = 157;
+            userSet.data[i].kolesterol = 184;
+            userSet.data[i].trombosit = 390;
+        }
+    }
+
+
     qsort(userSet.data, userSet.count, sizeof(User), compareByIDAsc);
 
     refreshDokterMap(dokterMap, &jumlahDokter, &userSet);
