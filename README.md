@@ -1,3 +1,5 @@
+# Deskripsi Singkat Cara Menjalankan Program
+
 A. Persiapkan file
 
 1. Pastikan semua file `.c` sudah berada di dalam folder `src/c`.
