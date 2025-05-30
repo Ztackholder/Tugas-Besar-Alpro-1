@@ -2,12 +2,8 @@
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
-#ifdef _WIN32
-#include <windows.h>
-#else
 #include <unistd.h>
 extern int usleep(unsigned int usec);
-#endif
 
 #include "login.h"
 #include "register-pasien.h"
@@ -47,11 +43,7 @@ extern int usleep(unsigned int usec);
 #define BOLD    "\033[1m"
 
 void clearScreen() {
-    #ifdef _WIN32
-        system("cls");
-    #else
-        system("clear");
-    #endif
+    system("clear");
 }
 
 void tampilkanHeader() {
@@ -85,11 +77,7 @@ void delayAnimasi() {
     for (int i = 0; i < 3; i++) {
         fflush(stdout);
         printf(".");
-        #ifdef _WIN32
-        Sleep(250);
-        #else
         usleep(250000);
-        #endif
     }
     printf("\n");
 }

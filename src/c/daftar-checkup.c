@@ -18,33 +18,82 @@ bool isPasienSudahDalamAntrian(DokterQueueMap *map, int jumlahDokter, char *nama
 void inputDataMedis(User *pasien) {
     printf("Silakan masukkan data check-up Anda:\n");
 
-    printf("Suhu Tubuh (Celcius): ");
-    scanf("%f", &pasien->suhu);
+    do {
+        printf("Suhu Tubuh (Celcius): ");
+        scanf("%f", &pasien->suhu);
+        if (pasien->suhu < 35 || pasien->suhu > 40) {
+            printf("Suhu tubuh harus pada rentang 35-40!\n");
+        }
+    } while (pasien->suhu < 35 || pasien->suhu > 40);
 
-    printf("Tekanan Darah (sistol/diastol, contoh 120 80): ");
-    scanf("%d %d", &pasien->sistolik, &pasien->diastolik);
+    do {
+        printf("Tekanan Darah (sistol/diastol, contoh 120 80): ");
+        scanf("%d %d", &pasien->sistolik, &pasien->diastolik);
+        if (pasien->sistolik < 90 || pasien->sistolik > 200) {
+            printf("Sistolik harus pada rentang 90-200!\n");
+        }
+        if (pasien->diastolik < 60 || pasien->diastolik > 120) {
+            printf("Diastolik harus pada rentang 60-120!\n");
+        }
+    } while (pasien->sistolik < 90 || pasien->sistolik > 200 || pasien->diastolik < 60 || pasien->diastolik > 120);
 
-    printf("Detak Jantung (bpm): ");
-    scanf("%d", &pasien->detakJantung);
+    do {
+        printf("Detak Jantung (bpm): ");
+        scanf("%d", &pasien->detakJantung);
+        if (pasien->detakJantung < 60 || pasien->detakJantung > 120) {
+            printf("Detak jantung harus pada rentang 60-120!\n");
+        }
+    } while (pasien->detakJantung < 60 || pasien->detakJantung > 120);
 
-    printf("Saturasi Oksigen (%%): ");
-    scanf("%f", &pasien->saturasiOksigen);
+    do {
+        printf("Saturasi Oksigen (%%): ");
+        scanf("%f", &pasien->saturasiOksigen);
+        if (pasien->saturasiOksigen < 90 || pasien->saturasiOksigen > 100) {
+            printf("Saturasi oksigen harus pada rentang 90-100!\n");
+        }
+    } while (pasien->saturasiOksigen < 90 || pasien->saturasiOksigen > 100);
 
-    printf("Kadar Gula Darah (mg/dL): ");
-    scanf("%d", &pasien->kadarGulaDarah);
+    do {
+        printf("Kadar Gula Darah (mg/dL): ");
+        scanf("%d", &pasien->kadarGulaDarah);
+        if (pasien->kadarGulaDarah < 70 || pasien->kadarGulaDarah > 200) {
+            printf("Kadar gula darah harus pada rentang 70-200!\n");
+        }
+    } while (pasien->kadarGulaDarah < 70 || pasien->kadarGulaDarah > 200);
 
-    printf("Berat Badan (kg): ");
-    scanf("%f", &pasien->beratBadan);
+    do {
+        printf("Berat Badan (kg): ");
+        scanf("%f", &pasien->beratBadan);
+        if (pasien->beratBadan < 45 || pasien->beratBadan > 90) {
+            printf("Berat badan harus pada rentang 45-90!\n");
+        }
+    } while (pasien->beratBadan < 45 || pasien->beratBadan > 90);
 
-    printf("Tinggi Badan (cm): ");
-    scanf("%d", &pasien->tinggiBadan);
+    do {
+        printf("Tinggi Badan (cm): ");
+        scanf("%d", &pasien->tinggiBadan);
+        if (pasien->tinggiBadan < 150 || pasien->tinggiBadan > 185) {
+            printf("Tinggi badan harus pada rentang 150-185!\n");
+        }
+    } while (pasien->tinggiBadan < 150 || pasien->tinggiBadan > 185);
 
-    printf("Kadar Kolestrol (mg/dL): ");
-    scanf("%d", &pasien->kolesterol);
+    do {
+        printf("Kadar Kolestrol (mg/dL): ");
+        scanf("%d", &pasien->kolesterol);
+        if (pasien->kolesterol < 150 || pasien->kolesterol > 240) {
+            printf("Kadar kolesterol harus pada rentang 150-240!\n");
+        }
+    } while (pasien->kolesterol < 150 || pasien->kolesterol > 240);
 
-    printf("Trombosit (ribu/µL): ");
-    scanf("%d", &pasien->trombosit);
+    do {
+        printf("Trombosit (ribu/µL): ");
+        scanf("%d", &pasien->trombosit);
+        if (pasien->trombosit < 150 || pasien->trombosit > 450) {
+            printf("Trombosit harus pada rentang 150-450!\n");
+        }
+    } while (pasien->trombosit < 150 || pasien->trombosit > 450);
 }
+
 
 void tampilkanDaftarDokter(DokterQueueMap *map, int jumlahDokter) {
     printf("Berikut adalah daftar dokter yang tersedia:\n");
