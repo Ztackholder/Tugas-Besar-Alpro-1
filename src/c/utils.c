@@ -15,6 +15,7 @@ void registerUser(UserSet *userSet, int id, char *username, char *password, char
     strcpy(userSet->data[userSet->count].password, password);
     strcpy(userSet->data[userSet->count].role, role);
     strcpy(userSet->data[userSet->count].penyakit, penyakit);
+    userSet->data[userSet->count].aura = 0;
     userSet->count++;
 }
 

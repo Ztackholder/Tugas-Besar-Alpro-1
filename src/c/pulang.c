@@ -2,7 +2,6 @@
 #include <string.h>
 #include "pulang.h"
 
-
 void resetDataPasien(User *user, InventoryObat *inventory, StackPerut *perut) {
     user->suhu = 0;
     user->sistolik = 0;
@@ -18,6 +17,28 @@ void resetDataPasien(User *user, InventoryObat *inventory, StackPerut *perut) {
 
     inventory->jumlah = 0;
     perut->top = 0;
+}
+
+void tambahAuraDokter(UserSet *userSet, RuanganList *ruanganList, const char *namaPasien) {
+    char namaDokter[100] = "";
+    for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
+        Ruangan *r = &ruanganList->data[i];
+        for (int j = 0; j < r->jumlahPasienDalamRuangan; j++) {
+            if (strcmp(r->pasienDalamRuangan[j].nama, namaPasien) == 0) {
+                strcpy(namaDokter, r->dokter);
+                break;
+            }
+        }
+        if (strlen(namaDokter) > 0) break;
+    }
+    if (strlen(namaDokter) > 0) {
+        for (int i = 0; i < userSet->count; i++) {
+            if (strcmp(userSet->data[i].username, namaDokter) == 0) {
+                userSet->data[i].aura += 1;
+                break;
+            }
+        }
+    }
 }
 
 void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySet, StackPerut *perutSet, PenyakitObatMap *peta, int jumlahPenyakit, RuanganList *ruanganList, DokterQueueMap *map, int jumlahDokter) {
@@ -42,10 +63,13 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
         printf("Kamu belum menerima diagnosis apapun dari dokter, jangan buru-buru pulang!\n");
         return;
     }
+
     if (strcmp(user->penyakit, "Sehat") == 0) {
         printf("Dokter sedang memeriksa keadaanmu...\n\n");
         printf("Kamu sudah dinyatakan sehat dan tidak perlu obat!\n");
         printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
+
+        tambahAuraDokter(userSet, ruanganList, user->username);
 
         resetDataPasien(user, &inventorySet[user->id], &perutSet[user->id]);
 
@@ -60,6 +84,7 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
                 }
             }
         }
+        // Hapus dari antrian dokter jika ada
         for (int i = 0; i < jumlahDokter; i++) {
             AntrianPasien *antrian = &map[i].antrian;
             int pos = antrian->head;
@@ -77,7 +102,6 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
         }
         return;
     }
-
 
     InventoryObat *inv = &inventorySet[user->id];
     StackPerut *perut = &perutSet[user->id];
@@ -127,6 +151,8 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
     printf("Dokter sedang memeriksa keadaanmu...\n\n");
     printf("Selamat! Kamu sudah dinyatakan sembuh oleh dokter. Silahkan pulang dan semoga sehat selalu!\n");
 
+    tambahAuraDokter(userSet, ruanganList, user->username);
+
     resetDataPasien(user, inv, perut);
 
     for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
@@ -140,6 +166,7 @@ void F13_pulangDok(Session session, UserSet *userSet, InventoryObat *inventorySe
             }
         }
     }
+
     for (int i = 0; i < jumlahDokter; i++) {
         AntrianPasien *antrian = &map[i].antrian;
         int pos = antrian->head;

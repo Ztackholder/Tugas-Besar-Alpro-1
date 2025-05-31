@@ -161,15 +161,24 @@ void F14_daftarCheckUp(Session *session, UserSet *userSet, DokterQueueMap *map, 
     int jumlahDokterValid = 0;
     printf("Berikut adalah daftar dokter yang tersedia:\n");
     for (int i = 0; i < jumlahDokter; i++) {
-        Ruangan *ruanganDokter = cariRuanganDenganDokter(ruanganList, map[i].namaDokter);
-        if (ruanganDokter != NULL && strcmp(ruanganDokter->dokter, "") != 0) {
+        Ruangan *ruanganDokterLoop = cariRuanganDenganDokter(ruanganList, map[i].namaDokter);
+        if (ruanganDokterLoop != NULL && strcmp(ruanganDokterLoop->dokter, "") != 0) {
             int jumlahAntrian = (map[i].antrian.tail - map[i].antrian.head + MAX_ANTRIAN) % MAX_ANTRIAN;
-            printf("%d. Dr. %s (Jumlah Antrian: %d, Kapasitas Ruangan: %d, Di Ruangan: %d)\n", 
+            int aura = 0;
+            // Cari aura dokter dari userSet
+            for (int j = 0; j < userSet->count; j++) {
+                if (strcmp(userSet->data[j].username, map[i].namaDokter) == 0) {
+                    aura = userSet->data[j].aura;
+                    break;
+                }
+            }
+            printf("%d. Dr. %s (Jumlah Antrian: %d, Kapasitas Ruangan: %d, Di Ruangan: %d) - Aura %d\n", 
                 jumlahDokterValid + 1, 
                 map[i].namaDokter, 
                 jumlahAntrian, 
-                ruanganDokter->kapasitas, 
-                ruanganDokter->jumlahPasienDalamRuangan);
+                ruanganDokterLoop->kapasitas, 
+                ruanganDokterLoop->jumlahPasienDalamRuangan,
+                aura);
             daftarDokterValid[jumlahDokterValid++] = i;
         }
     }
@@ -211,3 +220,4 @@ void F14_daftarCheckUp(Session *session, UserSet *userSet, DokterQueueMap *map, 
         }
     }
 }
+

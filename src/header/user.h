@@ -28,6 +28,7 @@ typedef struct {
     int tinggiBadan; 
     int kolesterol; 
     int trombosit;
+    int aura;
 } User;
 
 typedef struct {
