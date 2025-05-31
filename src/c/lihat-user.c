@@ -22,6 +22,14 @@ int nama_desc(const void *a, const void *b) {
     return strcasecmp(((User *)b)->username, ((User *)a)->username);
 }
 
+int aura_asc(const void *a, const void *b) {
+    return ((User *)a)->aura - ((User *)b)->aura;
+}
+
+int aura_desc(const void *a, const void *b) {
+    return ((User *)b)->aura - ((User *)a)->aura;
+}
+
 static void printUserTableHeader() {
     printf("ID  | %-12s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
     printf("----|--------------|------------|----------------------\n");
@@ -41,12 +49,12 @@ void printPasienRow(const User *user) {
 }
 
 void printDokterTableHeader() {
-    printf("ID  | %-12s\n", "Nama");
-    printf("----|--------------\n");
+    printf("ID  | %-12s | %-4s\n", "Nama", "Aura");
+    printf("----|--------------|------\n");
 }
 
 void printDokterRow(const User *user) {
-    printf("%-3d | %-12s\n", user->id, user->username);
+    printf("%-3d | %-12s | %-4d\n", user->id, user->username, user->aura);
 }
 
 void F07_lihatUser(User users[], int n, Session session) {
@@ -125,7 +133,7 @@ void F07_lihatDokter(User users[], int n, Session session) {
         }
     }
 
-    printf(">>> LIHAT_DOKTER\nUrutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
+    printf(">>> LIHAT_DOKTER\nUrutkan berdasarkan?\n1. ID\n2. Nama\n3. Aura\n>>> Pilihan: ");
     int kolom, urut;
     scanf("%d", &kolom);
 
@@ -135,9 +143,12 @@ void F07_lihatDokter(User users[], int n, Session session) {
     if (kolom == 1) {
         qsort(dokter, count, sizeof(User), urut == 1 ? id_asc : id_desc);
         printf("\nMenampilkan dokter dengan ID terurut %s...\n", urut == 1 ? "ascending" : "descending");
-    } else {
+    } else if (kolom == 2) {
         qsort(dokter, count, sizeof(User), urut == 1 ? nama_asc : nama_desc);
         printf("\nMenampilkan dokter dengan nama terurut %s...\n", urut == 1 ? "ascending" : "descending");
+    } else if (kolom == 3) {
+        qsort(dokter, count, sizeof(User), urut == 1 ? aura_asc : aura_desc);
+        printf("\nMenampilkan dokter dengan aura terurut %s...\n", urut == 1 ? "ascending" : "descending");
     }
 
     printDokterTableHeader();
