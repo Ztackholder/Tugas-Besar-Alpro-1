@@ -15,6 +15,18 @@ bool isPasienSudahDalamAntrian(DokterQueueMap *map, int jumlahDokter, char *nama
     return false;
 }
 
+bool isPasienSudahDalamRuangan(RuanganList *ruanganList, char *namaPasien) {
+    for (int i = 0; i < ruanganList->jumlahRuangan; i++) {
+        Ruangan *r = &ruanganList->data[i];
+        for (int j = 0; j < r->jumlahPasienDalamRuangan; j++) {
+            if (strcmp(r->pasienDalamRuangan[j].nama, namaPasien) == 0) {
+                return true;
+            }
+        }
+    }
+    return false;
+}
+
 void inputDataMedis(User *pasien) {
     printf("Silakan masukkan data check-up Anda:\n");
 
@@ -140,7 +152,8 @@ void F14_daftarCheckUp(Session *session, UserSet *userSet, DokterQueueMap *map, 
         return;
     }
 
-    if (isPasienSudahDalamAntrian(map, jumlahDokter, session->currentUser.username)) {
+    if (isPasienSudahDalamAntrian(map, jumlahDokter, session->currentUser.username) ||
+        isPasienSudahDalamRuangan(ruanganList, session->currentUser.username)) {
         printf("Anda sudah terdaftar dalam antrian check-up!\n");
         printf("Silakan selesaikan check-up yang sudah terdaftar terlebih dahulu.\n");
         return;
