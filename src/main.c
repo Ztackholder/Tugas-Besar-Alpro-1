@@ -1,10 +1,12 @@
+// Library standar yang digunakan
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 #include <time.h>
 #include <unistd.h>
-extern int usleep(unsigned int usec);
+extern int usleep(unsigned int usec); // Fungsi delay mikrodetik
 
+// Library header modular (berisi deklarasi fungsi-fungsi fitur)
 #include "login.h"
 #include "register-pasien.h"
 #include "logout.h"
@@ -30,9 +32,11 @@ extern int usleep(unsigned int usec);
 #include "utils.h"
 #include "penyakit.h"
 
+// Konstanta program untuk batas maksimal input dan dokter
 #define MAX_OPSI 50
 #define MAX_DOKTER 10
 
+// Kode warna terminal ANSI (untuk mempercantik tampilan)
 #define CYAN    "\033[1;36m"
 #define GREEN   "\033[1;32m"
 #define YELLOW  "\033[1;33m"
@@ -42,10 +46,12 @@ extern int usleep(unsigned int usec);
 #define RESET   "\033[0m"
 #define BOLD    "\033[1m"
 
+// Fungsi untuk membersihkan layar (khusus Linux/Mac, pada Windows bisa ganti 'cls')
 void clearScreen() {
     system("clear");
 }
 
+// Menampilkan header judul program dengan ASCII art dan warna
 void tampilkanHeader() {
     printf(BOLD YELLOW
 "                        __                              \n"
@@ -63,7 +69,7 @@ RESET);
     printf(BLUE "------------------------------------------------\n" RESET);
 }
 
-
+// Menampilkan status login user yang sedang aktif
 void tampilkanStatusLogin(Session session) {
     if (!session.isLoggedIn) {
         printf(YELLOW "Status: Belum login\n" RESET);
@@ -72,55 +78,63 @@ void tampilkanStatusLogin(Session session) {
     }
 }
 
+// Animasi loading titik-titik (untuk efek visual saat proses berjalan)
 void delayAnimasi() {
     printf("Memproses");
     for (int i = 0; i < 3; i++) {
         fflush(stdout);
         printf(".");
-        usleep(250000);
+        usleep(250000); // delay 0.25 detik per titik
     }
     printf("\n");
 }
 
+// Fungsi untuk menunggu input ENTER dari user, sekaligus membersihkan buffer input
 void tungguEnter() {
     printf(YELLOW "\nTekan ENTER untuk melanjutkan... (Jika satu kali ENTER tidak cukup, pencet ENTER LAGI)" RESET);
     fflush(stdout);
     int c;
+    // Bersihkan buffer stdin sampai bertemu newline
     while ((c = getchar()) != '\n' && c != EOF);
     getchar();
     clearScreen();
     tampilkanHeader();
 }
 
+// Fungsi untuk meminta perintah/opsi dari user dan menghapus newline di akhir string
 void inputOpsi(Session session, char *opsi) {
     tampilkanStatusLogin(session);
     printf(CYAN "\nMasukkan perintah (atau ketik 'HELP' untuk daftar fitur):\n> " RESET);
-    fgets(opsi, MAX_OPSI, stdin);
+    fgets(opsi, MAX_OPSI, stdin); // baca input user (maks 49 karakter)
     size_t len = strlen(opsi);
-    if (len > 0 && opsi[len-1] == '\n') opsi[len-1] = '\0';
+    if (len > 0 && opsi[len-1] == '\n') opsi[len-1] = '\0'; // hapus newline di akhir
 }
 
+// Fungsi utama program
 int main(int argc, char *argv[]) {
-    Session session;
-    bool run = true;
-    char opsi[MAX_OPSI];
-    UserSet userSet;
-    userSet.count = 0;
-    RuanganList ruanganList;
-    DokterQueueMap dokterMap[MAX_DOKTER];
-    int jumlahDokter = 0;
+    Session session;              // Status sesi user (login atau tidak)
+    bool run = true;              // Flag utama untuk perulangan program
+    char opsi[MAX_OPSI];          // Menyimpan perintah dari user
+    UserSet userSet;              // Kumpulan seluruh user (dokter, pasien, manager)
+    userSet.count = 0;            // Awal jumlah user = 0
+    RuanganList ruanganList;      // Daftar ruangan di rumah sakit
+    DokterQueueMap dokterMap[MAX_DOKTER]; // Map antara dokter dan antrian pasiennya
+    int jumlahDokter = 0;         // Jumlah dokter aktif
 
+    // Validasi jumlah argumen saat menjalankan program (perlu argumen jumlah ruangan)
     if (argc < 2) {
         printf(RED "Penggunaan: ./nama_program <jumlah_ruangan>\n" RESET);
         return 1;
     }
 
+    // Ambil jumlah ruangan dari argumen, validasi agar masuk rentang [1, MAKS_RUANGAN]
     int jumlahRuanganDariArgumen = atoi(argv[1]);
     if (jumlahRuanganDariArgumen <= 0 || jumlahRuanganDariArgumen > MAKS_RUANGAN) {
         printf(RED "Jumlah ruangan tidak valid (harus antara 1 dan %d).\n" RESET, MAKS_RUANGAN);
         return 1;
     }
     
+    // Inisialisasi tiap ruangan dengan id, kosongkan dokter, kosongkan pasien
     ruanganList.jumlahRuangan = jumlahRuanganDariArgumen;
     for (int i = 0; i < ruanganList.jumlahRuangan; i++) {
         ruanganList.data[i].id = i + 1;
@@ -128,6 +142,7 @@ int main(int argc, char *argv[]) {
         ruanganList.data[i].jumlahPasienDalamRuangan = 0;
     }
 
+    // Registrasi akun user
     registerUser(&userSet, 88, "zeru", "pass77", "Manager", "-");
     registerUser(&userSet, 10, "neronimo", "pass1010", "Dokter", "-");
     registerUser(&userSet, 11, "ciciko", "pass1111", "Dokter", "-");
@@ -148,6 +163,7 @@ int main(int argc, char *argv[]) {
     registerUser(&userSet, 100, "pendatang", "pendatangbaru", "Pasien", "-");
     registerUser(&userSet, 20, "popokan", "passpopokan", "Pasien", "-");
 
+    // Hardcode data medis untuk masing-masing pasien utama (untuk simulasi testing)
     for (int i = 0; i < userSet.count; i++) {
         if (strcmp(userSet.data[i].username, "stewart") == 0) {
             userSet.data[i].suhu = 36.1;
@@ -295,15 +311,17 @@ int main(int argc, char *argv[]) {
         }
     }
 
-
+    // Urutkan user berdasarkan id agar output teratur
     qsort(userSet.data, userSet.count, sizeof(User), compareByIDAsc);
 
+    // Sinkronisasi jumlah dokter dan mapping dokter-antrian
     refreshDokterMap(dokterMap, &jumlahDokter, &userSet);
     for (int i = 0; i < jumlahDokter; i++) {
         dokterMap[i].antrian.head = 0;
         dokterMap[i].antrian.tail = 0;
     }
 
+    // Mapping penyakit ke nama (index 1..5)
     char* nama_penyakit[6];
     nama_penyakit[1] = "Influenza";
     nama_penyakit[2] = "COVID-19";
@@ -311,6 +329,7 @@ int main(int argc, char *argv[]) {
     nama_penyakit[4] = "Diabetes Mellitus";
     nama_penyakit[5] = "Anemia";
 
+    // Mapping obat ke nama (index 1..5)
     char* nama_obat[6];
     nama_obat[1] = "Oseltamivir";
     nama_obat[2] = "Vitamin C";
@@ -318,6 +337,7 @@ int main(int argc, char *argv[]) {
     nama_obat[4] = "Lisinopril";
     nama_obat[5] = "Metformin";
 
+    // Data relasi penyakit-obat: {obat_id, penyakit_id, urutan_obat}
     int data_mapping[][3] = {
         {1, 1, 1},
         {3, 2, 1},
@@ -332,6 +352,7 @@ int main(int argc, char *argv[]) {
     };
     int n_data_mapping = 10;
 
+    // Penyusunan mapping penyakit-obat ke struct map untuk lookup saat diagnosis/ngobat
     PenyakitObatMap mappingObat[6];
     for (int i = 1; i <= 5; i++) {
         strcpy(mappingObat[i].penyakit, nama_penyakit[i]);
@@ -346,16 +367,19 @@ int main(int argc, char *argv[]) {
             mappingObat[penyakit_id].jumlahObat = urutan;
     }
 
+    // Inisialisasi inventory obat dan stack perut untuk setiap user (index sesuai ID user)
     InventoryObat inventorySet[CAPACITY] = {0};
     StackPerut perutSet[CAPACITY] = {0};
-    session.isLoggedIn = false;
+    session.isLoggedIn = false; // Status awal: belum login
     
     clearScreen();
     tampilkanHeader();
 
+    // === LOOP UTAMA PROGRAM ===
     while (run) {
         inputOpsi(session, opsi);
 
+        // Pemrosesan menu berdasarkan input user (case-insensitive jika ingin bisa dimodif)
         if (strcmp(opsi, "LOGIN") == 0) {
             delayAnimasi();
             F01_login(&userSet, &session);
@@ -415,7 +439,7 @@ int main(int argc, char *argv[]) {
         } else if (strcmp(opsi, "TAMBAH_DOKTER") == 0) {
             delayAnimasi();
             F10_tambahDokter(&userSet, session);
-            refreshDokterMap(dokterMap, &jumlahDokter, &userSet);
+            refreshDokterMap(dokterMap, &jumlahDokter, &userSet); // update map dokter
             tungguEnter();
         } else if (strcmp(opsi, "ASSIGN_DOKTER") == 0) {
             delayAnimasi();
@@ -453,8 +477,9 @@ int main(int argc, char *argv[]) {
             tungguEnter();
         } else if (strcmp(opsi, "EXIT") == 0) {
             delayAnimasi();
-            F18_exitProgram(&run);
+            F18_exitProgram(&run); // set run = false agar loop berhenti
         } else {
+            // Perintah tidak dikenali
             delayAnimasi();
             printf(RED "Opsi tidak dikenali. Silakan coba lagi.\n" RESET);
             tungguEnter();

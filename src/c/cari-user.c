@@ -4,41 +4,48 @@
 
 #define CAPACITY 100
 
+// Fungsi pembanding untuk sorting user berdasarkan ID secara ascending (naik)
 int compareByIDAsc(const void *a, const void *b) {
     return ((User *)a)->id - ((User *)b)->id;
 }
 
+// Fungsi pencarian binary search berdasarkan ID pada array userSet
 int binarySearchByID(UserSet *userSet, int id) {
+    // Pastikan data sudah terurut sebelum pencarian binary search
     qsort(userSet->data, userSet->count, sizeof(User), compareByIDAsc);
     int left = 0, right = userSet->count - 1;
     while (left <= right) {
         int mid = (left + right) / 2;
         if (userSet->data[mid].id == id)
-            return mid;
+            return mid; // Ditemukan, return index
         else if (userSet->data[mid].id < id)
             left = mid + 1;
         else
             right = mid - 1;
     }
-    return -1;
+    return -1; // Tidak ditemukan
 }
 
+// Fungsi pencarian user secara sequential/linear berdasarkan nama
 int sequentialSearchByName(UserSet *userSet, char *name) {
     for (int i = 0; i < userSet->count; i++) {
         if (strcmp(userSet->data[i].username, name) == 0)
-            return i;
+            return i; // Ditemukan, return index
     }
-    return -1;
+    return -1; // Tidak ditemukan
 }
 
+// Menampilkan header tabel user (untuk keperluan output tabular)
 static void printUserTableHeader() {
     printf("ID  | %-12s | %-10s | %-20s\n", "Nama", "Role", "Penyakit");
     printf("----|--------------|------------|----------------------\n");
 }
+// Menampilkan satu baris user dalam format tabel
 static void printUserRow(const User *user) {
     printf("%-3d | %-12s | %-10s | %-20s\n", user->id, user->username, user->role, user->penyakit[0] ? user->penyakit : "-");
 }
 
+// Fitur F08: Cari user (khusus Manager), bisa berdasarkan ID atau nama
 void F08_cariUser(UserSet *userSet, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -48,6 +55,7 @@ void F08_cariUser(UserSet *userSet, Session session) {
     int pilihan;
     scanf("%d", &pilihan);
     if (pilihan == 1) {
+        // Pencarian user berdasarkan ID
         int id;
         printf(">>> Masukkan nomor ID user: ");
         scanf("%d", &id);
@@ -60,6 +68,7 @@ void F08_cariUser(UserSet *userSet, Session session) {
             printf("Tidak ditemukan pengguna dengan ID %d!\n", id);
         }
     } else {
+        // Pencarian user berdasarkan nama
         char nama[100];
         printf(">>> Masukkan nama user: ");
         scanf(" %[^\n]", nama);
@@ -74,6 +83,7 @@ void F08_cariUser(UserSet *userSet, Session session) {
     }
 }
 
+// Fitur F08: Cari pasien (khusus Manager), bisa berdasarkan ID, nama, atau penyakit
 void F08_cariPasien(UserSet *userSet, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -83,13 +93,15 @@ void F08_cariPasien(UserSet *userSet, Session session) {
     int pilihan;
     scanf("%d", &pilihan);
     if (pilihan == 3) {
+        // Cari pasien berdasarkan penyakit
         char penyakit[100];
         printf(">>> Masukkan nama penyakit: ");
         scanf(" %[^\n]", penyakit);
 
-        User filtered[CAPACITY];
+        User filtered[CAPACITY]; // Array sementara untuk pasien yang sesuai
         int filteredCount = 0;
 
+        // Filter semua pasien dengan penyakit tersebut
         for (int i = 0; i < userSet->count; i++) {
             if (strcmp(userSet->data[i].role, "Pasien") == 0 &&
                 strcmp(userSet->data[i].penyakit, penyakit) == 0) {
@@ -102,6 +114,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
             return;
         }
 
+        // Pilih cara sort/filter hasil (by ID atau Nama, ASC/DESC)
         printf("Urutkan berdasarkan?\n1. ID\n2. Nama\n>>> Pilihan: ");
         int sortKey;
         scanf("%d", &sortKey);
@@ -109,6 +122,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
         int order;
         scanf("%d", &order);
 
+        // Bubble sort hasil filter sesuai key & order yang dipilih user
         for (int i = 0; i < filteredCount - 1; i++) {
             for (int j = 0; j < filteredCount - i - 1; j++) {
                 int cmp = 0;
@@ -117,6 +131,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
                 } else {
                     cmp = strcmp(filtered[j].username, filtered[j + 1].username);
                 }
+                // Tukar posisi jika tidak sesuai urutan yang dipilih user
                 if ((order == 1 && cmp > 0) || (order == 2 && cmp < 0)) {
                     User temp = filtered[j];
                     filtered[j] = filtered[j + 1];
@@ -132,6 +147,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
         }
 
     } else if (pilihan == 1) {
+        // Cari pasien berdasarkan ID
         int id;
         printf(">>> Masukkan nomor ID user: ");
         scanf("%d", &id);
@@ -144,6 +160,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
             printf("Tidak ditemukan pasien dengan ID %d!\n", id);
         }
     } else {
+        // Cari pasien berdasarkan nama
         char nama[100];
         printf(">>> Masukkan nama user: ");
         scanf(" %[^\n]", nama);
@@ -162,6 +179,7 @@ void F08_cariPasien(UserSet *userSet, Session session) {
     }
 }
 
+// Fitur F08: Cari dokter (khusus Manager), bisa berdasarkan ID atau nama
 void F08_cariDokter(UserSet *userSet, Session session) {
     if (strcmp(session.currentUser.role, "Manager") != 0) {
         printf("Anda tidak memiliki akses untuk ini!\n");
@@ -171,6 +189,7 @@ void F08_cariDokter(UserSet *userSet, Session session) {
     int pilihan;
     scanf("%d", &pilihan);
     if (pilihan == 1) {
+        // Cari dokter berdasarkan ID
         int id;
         printf(">>> Masukkan nomor ID dokter: ");
         scanf("%d", &id);
@@ -186,6 +205,7 @@ void F08_cariDokter(UserSet *userSet, Session session) {
             printf("Tidak ditemukan dokter dengan ID %d!\n", id);
         }
     } else {
+        // Cari dokter berdasarkan nama
         char nama[100];
         printf(">>> Masukkan nama dokter: ");
         scanf(" %[^\n]", nama);

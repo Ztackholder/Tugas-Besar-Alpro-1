@@ -1,8 +1,11 @@
 #include "help.h"
 
+// F05_help
+// Menampilkan petunjuk/help menu sesuai role user yang sedang login
 void F05_help(Session session) {
     printf("=========== HELP ===========\n\n");
 
+    // Jika belum login (belum ada role), tampilkan help fitur basic
     if (!session.isLoggedIn)
     {
         printf("Kamu belum login sebagai role apapun. Silahkan login terlebih dahulu.\n\n");
@@ -13,6 +16,7 @@ void F05_help(Session session) {
         printf("  5. LIHAT_RUANGAN: Melihat detail salah satu ruangan\n");
         printf("\n");
     }
+    // Jika login sebagai Manager
     else if (strcmp(session.currentUser.role, "Manager") == 0)
     {
         printf("Halo Manager %s. Kenapa kamu memanggil command HELP? Kan kamu manager, tapi\n", session.currentUser.username);
@@ -31,6 +35,7 @@ void F05_help(Session session) {
         printf(" 12. LIHAT_ANTRIAN: Melihat semua antrian di rumah sakit\n");
         printf("\n");
     }
+    // Jika login sebagai Dokter
     else if (strcmp(session.currentUser.role, "Dokter") == 0)
     {
         printf("Halo Dokter %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut\n", session.currentUser.username);
@@ -42,6 +47,7 @@ void F05_help(Session session) {
         printf("  5. NGOBATIN: Memberikan obat kepada pasien\n");
         printf("\n");
     }
+    // Jika login sebagai Pasien
     else if (strcmp(session.currentUser.role, "Pasien") == 0)
     {
         printf("Selamat datang, %s. Kamu memanggil command HELP. Kamu pasti sedang kebingungan. Berikut\n", session.currentUser.username);
@@ -56,6 +62,7 @@ void F05_help(Session session) {
         printf("  8. PULANGDOK: Mengajukan permohonan pulang ke dokter\n");
         printf("\n");
     }
+    // Catatan footer/help tambahan yang berlaku untuk semua role
     printf("Footnote:\n");
     printf("  1. Untuk menggunakan aplikasi, silahkan masukkan nama fungsi yang terdaftar\n");
     printf("  2. Jangan lupa untuk memasukkan input yang valid\n");
