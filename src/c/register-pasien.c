@@ -22,7 +22,7 @@ void F02_registerPasien(UserSet *userSet){
 
     // Cek jika username sudah digunakan
     if (isUsernameTaken(userSet, username)){
-        printf("Registrasi gagal! Pasien dengan nama %s sudah terdaftar.\n", username);
+        printf("Registrasi gagal! User dengan nama %s sudah terdaftar.\n", username);
         return;
     }
 

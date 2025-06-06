@@ -210,9 +210,9 @@ void F08_cariDokter(UserSet *userSet, Session session) {
         printf(">>> Masukkan nama dokter: ");
         scanf(" %[^\n]", nama);
         int found = 0;
-        printUserTableHeader();
         for (int i = 0; i < userSet->count; i++) {
             if (strcmp(userSet->data[i].username, nama) == 0 && strcmp(userSet->data[i].role, "Dokter") == 0) {
+                printUserTableHeader();
                 printUserRow(&userSet->data[i]);
                 found = 1;
             }

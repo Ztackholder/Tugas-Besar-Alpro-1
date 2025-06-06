@@ -7,7 +7,7 @@
 #include <stdlib.h>
 
 #define MAX_NAMA 100
-#define MAKS_RUANGAN 100
+#define MAKS_RUANGAN 25
 #define MAKS_PASIEN 3
 
 typedef struct {

@@ -35,6 +35,7 @@ void S01_lihatRuangan(RuanganList *ruanganList) {
 
     // Validasi input: jika diluar rentang ruangan, tidak lakukan apapun
     if (idx < 1 || idx > ruanganList->jumlahRuangan) {
+        printf("Nomor ruangan yang ingin anda lihat tidak valid! (mohon memilih ruangan dari 1-%d)\n", ruanganList->jumlahRuangan);
         return;
     }
 
